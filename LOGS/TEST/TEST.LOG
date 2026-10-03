@@ -337,7 +337,7 @@ Seed file created (INIT).
 [t1803] PASSED
 [t1804] /TR:AUTO rejection on 3C509-TP (ASIC revision 1)
 [t1804] PASSED
-[t1805] valid 8K ROM request stops before 3C509 probe
+[t1805] 3C509 8K Boot ROM configure succeeds
 [t1805] PASSED
 [t1806] combined valid + reject options perform no partial write
 [t1806] PASSED
@@ -345,7 +345,7 @@ Seed file created (INIT).
 [t1807] PASSED
 [t1808] SAVECONFIG on 3C509-TP (ASIC rev. 1) emits only common properties
 [t1808] PASSED
-[t1809] 3C509 accepts aligned 32K C0000 preparation
+[t1809] 3C509 linear 32K Boot ROM configure succeeds
 [t1809] PASSED
 [t1810] 3C509 rejects 16K-only aligned 32K base
 [t1810] PASSED
@@ -371,25 +371,25 @@ Dispatching resource test with 256 KB memory limit to DOSBox-X ...
 Hardware Limit test: run completed
 Running PC Interrupt Controller tests ...
 Dispatching tests to DOSBox-X ...
-[t19xx] PIC_GATE:Verify IRQ gate behaviour on a single PIC system
-[t1901] single PIC permits low IRQ without warning
-[t1901] PASSED
-[t1902] single PIC warns but permits high IRQ
-[t1902] PASSED
-[t1903] LIST reports a single PIC
-[t1903] PASSED
+[t91xx] PIC_GATE:Verify IRQ gate behaviour on a single PIC system
+[t9101] single PIC permits low IRQ without warning
+[t9101] PASSED
+[t9102] single PIC warns but permits high IRQ
+[t9102] PASSED
+[t9103] LIST reports a single PIC
+[t9103] PASSED
 PC Interrupt Controller tests: run completed
 Running PnP BIOS tests ...
 Dispatching tests to DOSBox-X ...
-[t20xx] PNP_BIOS_GATE: Verify present PnP BIOS behaviour
-[t2001] /PNP:ENABLED succeeds with a PnP BIOS present
-[t2001] PASSED
-[t2002] LIST reports a detected PnP BIOS
-[t2002] PASSED
-[t2003] enabled Boot ROM becomes PnP-managed with a PnP BIOS
-[t2003] PASSED
-[t2004] Boot ROM preflight reports an occupied range
-[t2004] PASSED
+[t92xx] PNP_BIOS_GATE: Verify present PnP BIOS behaviour
+[t9201] /PNP:ENABLED succeeds with a PnP BIOS present
+[t9201] PASSED
+[t9202] LIST reports a detected PnP BIOS
+[t9202] PASSED
+[t9203] enabled Boot ROM becomes PnP-managed with a PnP BIOS
+[t9203] PASSED
+[t9204] Boot ROM preflight reports an occupied range
+[t9204] PASSED
 PnP BIOS tests: run completed
 Rendering test results as JUnit XML ...
 JUnit report written: LOGS/TEST/TEST.JUNIT.XML
@@ -397,13 +397,19 @@ JUnit report written: LOGS/TEST/TEST.JUNIT.XML
 Test summary
 ============
 Smoke Test                   : SUCCESS
-    Defined Tests            : 173
-    Executed Tests           : 173
+    Defined Tests            : 166
+    Executed Tests           : 166
     Failed Tests             : NONE
 SAVECONFIG Test              : SUCCESS
 Hardware Limit Test          : SUCCESS
 PC Interrupt Controller Test : SUCCESS
+    Defined Tests            : 3
+    Executed Tests           : 3
+    Failed Tests             : NONE
 PnP BIOS Test                : SUCCESS
+    Defined Tests            : 4
+    Executed Tests           : 4
+    Failed Tests             : NONE
 
 Overall result        : PASS
 
