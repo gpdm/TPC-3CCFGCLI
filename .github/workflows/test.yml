@@ -28,11 +28,12 @@ jobs:
           path: tools
           persist-credentials: false
 
-      - name: Install DOSBox-X
+      - name: Install Dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y dosbox-x xvfb xauth python3-venv
-
+          sudo apt-get install -y xvfb xauth python3-venv
+          sudo snap install dosbox-x
+        
       - name: Install uv
         run: |
           python3 -m venv "$RUNNER_TEMP/uv"
@@ -57,7 +58,7 @@ jobs:
           test -s BIN/3CSEED.EXE
 
       - name: Test 3CCFGCLI
-        timeout-minutes: 25
+        timeout-minutes: 10
         run: |
           export DOSBOX_BIN="$(command -v dosbox-x)"
           xvfb-run -a bash ./test.sh
