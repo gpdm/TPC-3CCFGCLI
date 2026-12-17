@@ -86,8 +86,8 @@ jobs:
             BIN/PKLITE/3CCFGCLI.EXE
           if-no-files-found: error
 
-#  test:
-#    needs: build
-#    uses: ./.github/workflows/test.yml
-#    secrets:
-#      BuildTools: ${{ secrets.BuildTools }}
+  test:
+    needs: build
+    uses: ./.github/workflows/test.yml
+    secrets:
+      BuildTools: ${{ secrets.BuildTools }}
