@@ -1,0 +1,93 @@
+name: Build 3CCFGCLI
+
+on:
+#  push:
+#    branches:
+#      - '**'
+  workflow_dispatch:
+  workflow_call:
+    secrets:
+      BuildTools:
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout 3CCFGCLI source
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Checkout Build tools
+        uses: actions/checkout@v6
+        with:
+          repository: gpdm/BuildTools
+          token: ${{ secrets.BuildTools }}
+          path: tools
+          persist-credentials: false
+
+      - name: Install DOSBox-X
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y dosbox-x xvfb xauth python3-venv
+
+      - name: Install uv
+        run: |
+          python3 -m venv "$RUNNER_TEMP/uv"
+          "$RUNNER_TEMP/uv/bin/pip" install uv
+          echo "$RUNNER_TEMP/uv/bin" >> "$GITHUB_PATH"
+
+      - name: Prepare build environment
+        run: |
+          mkdir -p TASM/BIN PKLITE LOGS/BUILD
+          cp -a tools/TASM5/BIN/. TASM/BIN/
+
+          if [ -f tools/PKLITE/PKLITE.EXE ]; then
+            cp -a tools/PKLITE/. PKLITE/
+          fi
+
+      - name: Build 3CCFGCLI
+        timeout-minutes: 10
+        run: |
+          export DOSBOX_BIN="$(command -v dosbox-x)"
+          xvfb-run -a bash ./build.sh
+
+      - name: Verify build output
+        run: |
+          test -s BIN/3CCFGCLI.EXE
+          test -s BIN/3CHWMOCK.EXE
+          test -s BIN/3CSEED.EXE
+          if [ -f PKLITE/PKLITE.EXE ]; then
+            test -s BIN/PKLITE/3CCFGCLI.EXE
+          fi
+
+      - name: Upload build logs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: 3CCFGCLI-build-logs
+          path: LOGS/BUILD/
+          if-no-files-found: warn
+
+      - name: Upload built binaries
+        uses: actions/upload-artifact@v7
+        with:
+          name: 3CCFGCLI-BIN
+          path: |
+            BIN/3CCFGCLI.EXE
+            BIN/3CHWMOCK.EXE
+            BIN/3CSEED.EXE
+            BIN/PKLITE/3CCFGCLI.EXE
+          if-no-files-found: error
+
+#  test:
+#    needs: build
+#    uses: ./.github/workflows/test.yml
+#    secrets:
+#      BuildTools: ${{ secrets.BuildTools }}
