@@ -32,10 +32,11 @@ jobs:
           path: tools
           persist-credentials: false
 
-      - name: Install DOSBox-X
+      - name: Install Dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y dosbox-x xvfb xauth python3-venv
+          sudo apt-get install -y xvfb xauth python3-venv
+          sudo snap install dosbox-x          
 
       - name: Install uv
         run: |
