@@ -15,34 +15,6 @@ BUILD: Build 3CCFGCLI binaries
 [bld007] PASSED
 BUILD: run completed
 Rendering test results as JUnit XML ...
-Log file       : LOGS/BUILD/BUILD.LOG
-Log directory  : LOGS/BUILD
-Artifact dir   : LOGS/BUILD/ARTIFACT
-Makefile       : MAKEFILE
-JUnit file     : LOGS/BUILD/BUILD.JUNIT.XML
-
-Report summary
-==============
-
-Active groups  : 1
-Tests defined  : 7
-Tests passed   : 7
-Tests failed   : 0
-Tests skipped  : 0
-
-Test results
-============
-
-BUILD
-  bld001: PASS: Assemble 3CCFGCLI hardware binary
-  bld002: PASS: Link 3CCFGCLI hardware binary
-  bld003: PASS: Optional: Compress 3CCFGCLI hardware binary with PKLITE
-  bld004: PASS: Assemble 3CHWMOCK binary
-  bld005: PASS: Link 3CHWMOCK binary
-  bld006: PASS: Assemble 3CSEED binary
-  bld007: PASS: Link 3CSEED binary
-
-JUnit report written: LOGS/BUILD/BUILD.JUNIT.XML
 
 Build summary
 =============

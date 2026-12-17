@@ -1,6 +1,6 @@
 Turbo Assembler  Version 4.1  Copyright (c) 1988, 1996 Borland International
 
-Assembling file:   3CCFGCLI.ASM  to  OBJ\3CHWMOCK.OBJ
+Assembling file:   SRC\3CCFGCLI.ASM  to  OUT\OBJ\3CHWMOCK.OBJ
 Error messages:    None
 Warning messages:  None
 Passes:            4
