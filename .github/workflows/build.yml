@@ -16,7 +16,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-26.04
-    timeout-minutes: 15
+    timeout-minutes: 5
 
     steps:
       - name: Checkout 3CCFGCLI source
