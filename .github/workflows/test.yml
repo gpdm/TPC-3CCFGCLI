@@ -49,13 +49,13 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           name: 3CCFGCLI-BIN
-          path: BIN/
+          path: OUT/BIN/
 
       - name: Verify built binaries
         run: |
-          test -s BIN/3CCFGCLI.EXE
-          test -s BIN/3CHWMOCK.EXE
-          test -s BIN/3CSEED.EXE
+          test -s OUT/BIN/3CCFGCLI.EXE
+          test -s OUT/BIN/3CHWMOCK.EXE
+          test -s OUT/BIN/3CSEED.EXE
 
       - name: Test 3CCFGCLI
         timeout-minutes: 10

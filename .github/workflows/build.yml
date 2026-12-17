@@ -61,11 +61,11 @@ jobs:
 
       - name: Verify build output
         run: |
-          test -s BIN/3CCFGCLI.EXE
-          test -s BIN/3CHWMOCK.EXE
-          test -s BIN/3CSEED.EXE
+          test -s OUT/BIN/3CCFGCLI.EXE
+          test -s OUT/BIN/3CHWMOCK.EXE
+          test -s OUT/BIN/3CSEED.EXE
           if [ -f PKLITE/PKLITE.EXE ]; then
-            test -s BIN/PKLITE/3CCFGCLI.EXE
+            test -s OUT/BIN/PKLITE/3CCFGCLI.EXE
           fi
 
       - name: Upload build logs
@@ -81,10 +81,10 @@ jobs:
         with:
           name: 3CCFGCLI-BIN
           path: |
-            BIN/3CCFGCLI.EXE
-            BIN/3CHWMOCK.EXE
-            BIN/3CSEED.EXE
-            BIN/PKLITE/3CCFGCLI.EXE
+            OUT/BIN/3CCFGCLI.EXE
+            OUT/BIN/3CHWMOCK.EXE
+            OUT/BIN/3CSEED.EXE
+            OUT/BIN/PKLITE/3CCFGCLI.EXE
           if-no-files-found: error
 
   test:
