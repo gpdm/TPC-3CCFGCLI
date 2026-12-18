@@ -72,7 +72,8 @@ tail -f ${BUILD_LOG} &
 TAIL_PID=$!
 
 echo Dispatching Build to DOSBox-X ...
-"${DOSBOX_BIN}" -conf "$( pwd )/harness/build/autoexec-build" > /dev/null 2>&1
+#"${DOSBOX_BIN}" -conf "$( pwd )/harness/build/autoexec-build" > /dev/null 2>&1
+"${DOSBOX_BIN}" -conf "$( pwd )/harness/build/autoexec-build"
 
 # render junit xml file if uv is available
 #
