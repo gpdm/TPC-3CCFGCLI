@@ -203,7 +203,7 @@ omitted:
 * `/SYNCREADY` configuration verb
 * `/CONFIGPORT` configuration verb
 
-For more details, see [DESIGN DECISIONS](Architecture/DESIGN_DECISIONS.md).
+For more details, see [DESIGN DECISIONS](docs/Architecture/DESIGN_DECISIONS.md).
 
 ### New /VERBOSE global CLI option
 
@@ -355,7 +355,7 @@ For a detailed internal architecture reference, including the hardware
 backend contract, discovery, state model, CONFIGURE transactions, EEPROM
 layout, capability model, the mock hardware model, low level conventions,
 testing architecture, and the standing architectural invariants, see
-[Architecture/ARCHITECTURE.md](Architecture/ARCHITECTURE.md).
+[docs/Architecture/ARCHITECTURE.md](docs/Architecture/ARCHITECTURE.md).
 
 CLI behavior is kept separate from hardware access. Real hardware access and
 the equivalent mock interface are exposed through common interfaces, allowing
