@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  checks: write
 
 jobs:
   test:
@@ -63,6 +64,21 @@ jobs:
           export DOSBOX_BIN="$(command -v dosbox-x)"
           xvfb-run -a bash ./test.sh
 
+      - name: Render regression test report
+        uses: dorny/test-reporter@v3
+        if: always()
+        with:
+          name: '3CCFGCLI Regression Tests'
+          path: 'LOGS/TEST/TEST.JUNIT.XML'
+          reporter: java-junit
+          report-title: '3CCFGCLI Regression Tests'
+          use-actions-summary: true
+          list-suites: all
+          list-tests: all
+          collapsed: never
+          fail-on-error: false
+          fail-on-empty: false
+          
       - name: Upload test logs
         if: always()
         uses: actions/upload-artifact@v7

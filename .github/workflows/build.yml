@@ -1,9 +1,21 @@
 name: Build 3CCFGCLI
 
 on:
-#  push:
-#    branches:
-#      - '**'
+  push:
+    branches:
+      - '**'
+    paths:
+      - 'SRC/**'
+      - 'harness/build/**'
+      - 'harness/test/**'
+      - 'harness/testreport.py'
+      - 'harness/pyproject.toml'
+      - 'DOSUTILS/**'
+      - 'build.sh'
+      - 'test.sh'
+      - '.gitattributes'
+      - '.github/workflows/build.yml'
+      - '.github/workflows/test.yml'
   workflow_dispatch:
   workflow_call:
     secrets:
@@ -12,6 +24,7 @@ on:
 
 permissions:
   contents: read
+  checks: write
 
 jobs:
   build:
@@ -67,6 +80,21 @@ jobs:
           if [ -f DOSUTILS/PKLITE/PKLITE.EXE ]; then
             test -s OUT/BIN/PKLITE/3CCFGCLI.EXE
           fi
+
+      - name: Render build report
+        uses: dorny/test-reporter@v3
+        if: always()
+        with:
+          name: '3CCFGCLI Build Report'
+          path: 'LOGS/BUILD/BUILD.JUNIT.XML'
+          reporter: java-junit
+          report-title: '3CCFGCLI Build Report'
+          use-actions-summary: true
+          list-suites: all
+          list-tests: all
+          collapsed: never
+          fail-on-error: false
+          fail-on-empty: false          
 
       - name: Upload build logs
         if: always()
