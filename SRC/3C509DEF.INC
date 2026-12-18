@@ -2,6 +2,16 @@
 ; 3C509DEF.INC
 ; Shared 3C509B hardware, EEPROM, ISA ID-port and mock-device definitions.
 ; ---------------------------------------------------------------------------
+; Copyright (C) 2026 Gianpaolo Del Matto (The Phintage Collector)
+;
+; SPDX-License-Identifier: GPL-3.0-or-later
+;
+; This program is free software, distributed under the terms of
+; the GNU General Public License version 3 or any later version.
+;
+; This program is distributed WITHOUT ANY WARRANTY.
+; See the LICENSE file for details.
+;
 ;
 ; Hardware target
 ; ---------------------------------------------------------------------------

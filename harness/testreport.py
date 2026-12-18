@@ -2,10 +2,18 @@
 #
 # JUnit test report generator
 #
-# converts the test logs as as created by test.sh, and the various .MK fils
-# into a JUnit XML. Nothing fancy here, straight and simple.
-# And yes, it's built around my ugly test output to make it usable
-# for GH to do some beautified rendindering.
+# ---------------------------------------------------------------------------
+# Copyright (C) 2026 Gianpaolo Del Matto (The Phintage Collector)
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# This program is free software, distributed under the terms of
+# the GNU General Public License version 3 or any later version.
+#
+# This program is distributed WITHOUT ANY WARRANTY.
+# See the LICENSE file for details.
+#
+
 
 import argparse
 import re

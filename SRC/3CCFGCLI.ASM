@@ -1,8 +1,18 @@
-; ============================================================================
+; ---------------------------------------------------------------------------
 ; 3CCFGCLI.ASM
 ; 3Com EtherLink III 3C509 and 3C509B ISA LIST and CONFIGURE framework
 ; Target: MS DOS, Turbo Assembler, 8086 and 8088 only
-; ============================================================================
+; ---------------------------------------------------------------------------
+; Copyright (C) 2026 Gianpaolo Del Matto (The Phintage Collector)
+;
+; SPDX-License-Identifier: GPL-3.0-or-later
+;
+; This program is free software, distributed under the terms of
+; the GNU General Public License version 3 or any later version.
+;
+; This program is distributed WITHOUT ANY WARRANTY.
+; See the LICENSE file for details.
+; ---------------------------------------------------------------------------
 ; - Supported CONFIGURE verbs in this build:
 ;    /ADAPTERNUM, /BADDRESS, /BSIZE, /FULLDUPLEX, /INT, /IOBASE, /MODEM,
 ;    /OPTIMIZE, /PNP, /TR (/XCVR alias).
@@ -12,7 +22,7 @@
 ;    /VERBOSE.
 ;
 ; - See CHANGES for the complete release history.
-; ============================================================================
+; ---------------------------------------------------------------------------
 
 IDEAL
 P8086

@@ -10,6 +10,17 @@
 # If I get the detection for real floppy disks properly set up,
 # I'll also support writing to target floppy disks using MTOOLS.
 #
+# ---------------------------------------------------------------------------
+# Copyright (C) 2026 Gianpaolo Del Matto (The Phintage Collector)
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# This program is free software, distributed under the terms of
+# the GNU General Public License version 3 or any later version.
+#
+# This program is distributed WITHOUT ANY WARRANTY.
+# See the LICENSE file for details.
+#
 
 set -euo pipefail
 

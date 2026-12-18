@@ -1,11 +1,17 @@
 #!/usr/bin/env bash
 #
-# HWC test data import and JUnit report utility
+# hwctest.sh - HWC test data import and JUnit report utility
 #
-# Local HWC data layout:
-#   ./LOGS/HWC/<CARD>/HWCREAD.LOG
-#   ./LOGS/HWC/<CARD>/HWCWRITE.LOG
-#   ./LOGS/HWC/<CARD>/ARTIFACT/
+# ---------------------------------------------------------------------------
+# Copyright (C) 2026 Gianpaolo Del Matto (The Phintage Collector)
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# This program is free software, distributed under the terms of
+# the GNU General Public License version 3 or any later version.
+#
+# This program is distributed WITHOUT ANY WARRANTY.
+# See the LICENSE file for details.
 #
 
 set -eo pipefail

@@ -2,6 +2,17 @@
 ; 3CSHIF.ASM
 ; Backend-independent NIC algorithms for 3CCFGCLI.
 ; ---------------------------------------------------------------------------
+; Copyright (C) 2026 Gianpaolo Del Matto (The Phintage Collector)
+;
+; SPDX-License-Identifier: GPL-3.0-or-later
+;
+; This program is free software, distributed under the terms of
+; the GNU General Public License version 3 or any later version.
+;
+; This program is distributed WITHOUT ANY WARRANTY.
+; See the LICENSE file for details.
+; ---------------------------------------------------------------------------
+
 
 ; Convert a five bit Address Configuration selector to its ISA I/O base.
 ; Input AL = selector.  Output AX = base, zero for unassigned/EISA selector 1Fh.
