@@ -46,7 +46,7 @@ jobs:
 
       - name: Prepare build environment
         run: |
-          mkdir -p DOSUTILS/TASM5/BIN DOSUTILS/PKLITE LOGS/BUILD
+          mkdir -p DOSUTILS/TASM5/BIN DOSUTILS/PKLITE LOGS/BUILD LOGS/BUILD/ARTIFACTS
           cp -a tools/TASM5/BIN/. DOSUTILS/TASM5/BIN/
 
           if [ -f tools/PKLITE/PKLITE.EXE ]; then
