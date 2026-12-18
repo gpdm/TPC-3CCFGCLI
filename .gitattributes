@@ -6,7 +6,7 @@ SRC/*.TXT text eol=crlf
 *.MK      text eol=crlf
 MAKEFILE  text eol=crlf
 
-dd# Unix shell scripts and Markdown documentation
+# Unix shell scripts and Markdown documentation
 *.py      text eol=lf
 *.sh      text eol=lf
 *.md      text eol=lf
