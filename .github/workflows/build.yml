@@ -46,11 +46,11 @@ jobs:
 
       - name: Prepare build environment
         run: |
-          mkdir -p TASM/BIN PKLITE LOGS/BUILD
-          cp -a tools/TASM5/BIN/. TASM/BIN/
+          mkdir -p DOSUTILS/TASM5/BIN DOSUTILS/PKLITE LOGS/BUILD
+          cp -a tools/TASM5/BIN/. DOSUTILS/TASM5/BIN/
 
           if [ -f tools/PKLITE/PKLITE.EXE ]; then
-            cp -a tools/PKLITE/. PKLITE/
+            cp -a tools/PKLITE/. DOSUTILS/PKLITE/
           fi
 
       - name: Build 3CCFGCLI
@@ -64,7 +64,7 @@ jobs:
           test -s OUT/BIN/3CCFGCLI.EXE
           test -s OUT/BIN/3CHWMOCK.EXE
           test -s OUT/BIN/3CSEED.EXE
-          if [ -f PKLITE/PKLITE.EXE ]; then
+          if [ -f DOSUTILS/PKLITE/PKLITE.EXE ]; then
             test -s OUT/BIN/PKLITE/3CCFGCLI.EXE
           fi
 

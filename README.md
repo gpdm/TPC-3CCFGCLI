@@ -50,7 +50,7 @@ and other unnecessary functionality.
 
 The implementation history, reverse engineering approach, design decisions,
 and validation methodology behind `3CCFGCLI` are documented separately in
-[DEVELOPMENT.md](DEVELOPMENT.md).
+[docs/](docs/DEVELOPMENT.md).
 
 ## Implementation status
 
@@ -404,38 +404,38 @@ DOSBOX_BIN=/custom/path/dosbox-x ./test.sh
   `/Applications/DOSBox-X.app/Contents/MacOS/dosbox-x` and can be overridden
   by setting `DOSBOX_BIN`.
 
-* The repository contains a local `./TASM` placeholder directory.
+* The repository contains a local `./DOSUTILS/TASM5` placeholder directory.
 
 * TASM, TLINK, and MAKE are not bundled with this repository. Install them
   separately. The project was built around `TASM 5.0`, that's what I recommened.
 
-* DOSBox-X maps the current working directory as `C:`, so `./TASM` on the host
-  corresponds to `\TASM` inside DOSBox-X.
+* DOSBox-X maps the current working directory as `C:`, so `./DOSUTILS/TASM5` on the host
+  corresponds to `\DOSUTILS\TASM5` inside DOSBox-X.
 
 * For interactive installation, run [interactive.sh](interactive.sh), which
   starts DOSBox-X with `C:` mapped to the current working directory. This
   allows the Borland TASM installer to be run directly from floppy disk
-  images and install to `C:\TASM`.
+  images and install to `C:\DOSUTILS\TASM5`.
 
 * Alternatively, copy `TASM.EXE`, `TLINK.EXE`, `MAKE.EXE`, `32RTM.EXE`, and
-  `DPMI32VM.OVL` into `./TASM/BIN`.
+  `DPMI32VM.OVL` into `./DOSUTILS/TASM5/BIN`.
 
-* The repository contains a local `./PKLITE` placeholder directory.
+* The repository contains a local `./DOSUTILS/PKLITE` placeholder directory.
 
 * PKLITE is not bundled with this repository. Install it separately.
 
-* Simply drop PKLITE binaries into `./PKLITE` (`C:\PKLITE` inside DOSBox-X)
+* Simply drop PKLITE binaries into `./DOSUTILS/PKLITE` (`C:\DOSUTILS\PKLITE` inside DOSBox-X)
 
-* BUILD's MAKEFILE will automatically check for `C:\PKLITE\PKLITE.EXE` and
+* BUILD's MAKEFILE will automatically check for `C:\DOSUTILS\PKLITE\PKLITE.EXE` and
   create compress the main `3CCFGCLI.EXE` binary.
 
 * `Python 3` and `uv` for JUnit test report converter `testreport.py` 
 
 * `Borland MAKE 3.0` (i.e. from `TASM 2.0`) needed for Hardware Compliance Checks (HWC).
-  Must be available in `./TASM2/`
+  Must be available in `./DOSUTILS/TASM2/`
 
 * [STUFFIT](http://ftp.oldskool.org/pub/simtelnet/msdos/keyboard/stuff310.zip) for HWCs.
-  Must be available in `./STUFFIT`.
+  Must be available in `./DOSUTILS/STUFFIT`.
 
   Mind: This is *NOT* Stuff-It Expander for the Mac, despite the same name!
  
@@ -453,7 +453,7 @@ DOSBOX_BIN=/custom/path/dosbox-x ./test.sh
 4. [BUILD.BAT](BUILD.BAT) deletes the old `BUILD.LOG`, runs:
 
 ```text
-\TASM\BIN\MAKE ALL >> BUILD.LOG
+\DOSUTILS\TASM5\BIN\MAKE ALL >> BUILD.LOG
 ```
 
 then exits DOSBox-X.
@@ -485,9 +485,9 @@ test command.
 From there you can invoke the Borland and TASM tools directly, for example:
 
 ```text
-\TASM\BIN\MAKE -f MAKEFILE all
-\TASM\BIN\MAKE -f TEST.MK smoke
-\TASM\BIN\MAKE -f TEST.MK IRQ_CHANGE
+\DOSUTILS\TASM5\BIN\MAKE -f MAKEFILE all
+\DOSUTILS\TASM5\BIN\MAKE -f TEST.MK smoke
+\DOSUTILS\TASM5\BIN\MAKE -f TEST.MK IRQ_CHANGE
 ```
 
 Or use the included batch files, which are also used for build and test
@@ -514,7 +514,7 @@ The normal test run consists of:
 
 ### Seeder usage in tests
 
-[3CSEED.ASM](3CSEED.ASM) exists mainly to support deterministic testing. It
+[3CSEED.ASM](SRC/3CSEED.ASM) exists mainly to support deterministic testing. It
 prepares mock NIC state in `3C509B.MCK` so tests can begin from known card
 profiles, capability overrides, configuration values, and cleanup states.
 
@@ -575,7 +575,7 @@ the fixture is not a complete or representative 3C509B EEPROM image. Revision
 4. [TEST.BAT](TEST.BAT) invokes:
 
 ```text
-\TASM\BIN\MAKE -f TEST.MK smoke
+\DOSUTILS\TASM5\BIN\MAKE -f TEST.MK smoke
 ```
 
 5. [TEST.MK](TEST.MK) runs the smoke groups, writing:

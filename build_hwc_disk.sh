@@ -99,16 +99,24 @@ done
 # Locate TASM 2.0 MAKE
 ###############################################################################
 
-if [ ! -f "./TASM2/MAKE.EXE" ]; then
-    die "TASM 2.0 with MAKE.EXE was not found. Install it first to ./TASM2"
+if [ ! -f "./DOSUTILS/TASM2/MAKE.EXE" ]; then
+    die "TASM 2.0 with MAKE.EXE was not found. Install it first to ./DOSUTILS/TASM2"
 fi
 
 ###############################################################################
 # Locate STUFFIT MAKE
 ###############################################################################
 
-if [ ! -f "./STUFFIT/STUFFIT.COM" ]; then
-    die "STUFFIT MAKE was not found. Install it first to ./STUFFIT"
+if [ ! -f "./DOSUTILS/STUFFIT/STUFFIT.COM" ]; then
+    die "STUFFIT MAKE was not found. Install it first to ./DOSUTILS/STUFFIT"
+fi
+
+###############################################################################
+# Locate CHKMEM
+###############################################################################
+
+if [ ! -f "./DOSUTILS/UTILS/CHKMEM.COM" ]; then
+    die "CHKMEM was not found. Install it first to ./DOSUTILS/UTILS"
 fi
 
 ###############################################################################
@@ -144,11 +152,11 @@ copy_payload()
     echo "Copying HWC test files to: $media"
 
     sudo mcopy -v -s -o -i "$media" \
-	"3C5X9CFG/3.2/3C5X9CFG.EXE" \
-        "TASM2/MAKE.EXE" \
-        "STUFFIT/STUFFIT.COM" \
-        "OUT/BIN/PKLITE/3CCFGCLI.EXE" \
-        "UTILS/CHKMEM.COM" \
+	    "docs/3C5X9CFG/3.2/3C5X9CFG.EXE" \
+        "DOSUTILS/TASM2/MAKE.EXE" \
+        "DOSUTILS/STUFFIT/STUFFIT.COM" \
+        "OUT/BIN/3CCFGCLI.EXE" \
+        "DOSUTILS/UTILS/CHKMEM.COM" \
         "HWCREAD.MK" \
         "HWCTEST.BAT" \
         "HWCWRITE.MK" \

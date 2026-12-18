@@ -42,8 +42,8 @@ jobs:
 
       - name: Prepare test environment
         run: |
-          mkdir -p TASM/BIN LOGS/TEST/ARTIFACT
-          cp -a tools/TASM5/BIN/. TASM/BIN/
+          mkdir -p DOSUTILS/TASM5/BIN LOGS/TEST/ARTIFACT
+          cp -a tools/TASM5/BIN/. DOSUTILS/TASM5/BIN/
 
       - name: Download built binaries
         uses: actions/download-artifact@v8

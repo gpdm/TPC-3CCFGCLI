@@ -20,7 +20,7 @@ turbo stop on key = false
 [autoexec]
 @ECHO OFF
 CLS
-SET PATH=%PATH%;C:\TASM\BIN;C:\PKLITE;D:\;C:\OUT\BIN
+SET PATH=%PATH%;C:\DOSUTILS\TASM5\BIN;C:\DOSUTILS\PKLITE;D:\;C:\OUT\BIN
 MOUNT C: . >NUL
 MOUNT D: ./harness/test/asserters > NUL
 C:
