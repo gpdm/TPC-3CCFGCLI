@@ -16,7 +16,7 @@ HWC_ROOT="${LOG_ROOT}/HWC"
 HWCREAD_MK="harness/hwc/HWCREAD.MK"
 HWCWRITE_MK="harness/hwc/HWCWRITE.MK"
 TEST_MK="harness/test/TEST.MK"
-TESTREPORT="testreport.py"
+TESTREPORT="harness/testreport.py"
 AUTOEXEC_TEST="harness/test/autoexec-test"
 DOSBOX_BIN=${DOSBOX_BIN:-/Applications/DOSBox-X.app/Contents/MacOS/dosbox-x}
 

@@ -12,6 +12,7 @@ set -u
 LOCK_FILE="/tmp/.3CCFG.LOCK"
 LOCK_NOTIFY_INTERVAL=15
 LOCK_HELD=0
+TESTREPORT="harness/testreport.py"
 
 release_lock() {
     if (( LOCK_HELD == 1 )); then
@@ -79,7 +80,7 @@ echo Dispatching Build to DOSBox-X ...
 if [ -n "$UV" ]; then
     echo "Rendering test results as JUnit XML ..." >> "${BUILD_LOG}"
 
-    uv run testreport.py -f ${BUILD_LOG} -m ${BUILD_MK} -verbose >> "${BUILD_LOG}"
+    uv run "$TESTREPORT" -f ${BUILD_LOG} -m ${BUILD_MK} -verbose >> "${BUILD_LOG}"
 else
 cat <<EOF | tee >> "${BUILD_LOG}"
 NOTICE: uv is not currently installed, JUnit rendering not available.

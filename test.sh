@@ -15,6 +15,7 @@ set -u
 LOCK_FILE="/tmp/.3CCFG.LOCK"
 LOCK_NOTIFY_INTERVAL=15
 LOCK_HELD=0
+TESTREPORT="harness/testreport.py"
 
 release_lock() {
     if (( LOCK_HELD == 1 )); then
@@ -289,7 +290,7 @@ run_step "${RUN_SMOKE}" test_smoke &&
 if [ -n "$UV" ]; then
     echo "Rendering test results as JUnit XML ..." >> "${TEST_LOG}"
 
-    uv run testreport.py -f ${TEST_LOG} -m ${TEST_MK} >> "${TEST_LOG}"
+    uv run "$TESTREPORT" -f ${TEST_LOG} -m ${TEST_MK} >> "${TEST_LOG}"
 else
 cat <<EOF | tee >> "${TEST_LOG}"
 NOTICE: uv is not currently installed, JUnit rendering not available.

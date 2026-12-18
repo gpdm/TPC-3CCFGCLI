@@ -1,14 +1,20 @@
-# ignore build and test artifacts in current directory
-3C509B.MCK
+# ignore uv & Python artifacts
+.venv
 uv.lock
+__pycache__
+
+# ignore build and test artifacts
+3C509B.MCK
+.3CCFG.LOCK
+
 # also ignore the Windows directory
 # (it may be created by TASM native install)
 WINDOWS
+
 # Ignore the macOS creep
 .DS_Store
-# ignore VSCode artifacts
+
+# ignore VSCode and Kilo artifacts
 .vscode
-# ignore the shared build/test concurrency lock
-.3CCFG.LOCK
-# ignore workspace files
-TPC-3CCFGCLI.code-workspace
+.kilo
+*.code-workspace
