@@ -8,7 +8,7 @@ It contains only instructions that affect how an agent modifies, builds, tests, 
 
 For project behavior, supported commands, implementation scope, usage, and technical background, consult `README.md`.
 
-For current work items and known follow ups, consult `TODO.md`.
+For current work items and known follow ups, consult GitHub issues.
 
 The changelog is maintained in `CHANGES`.
 
@@ -64,7 +64,7 @@ The test seeder is:
 OUT/BIN/3CSEED.EXE
 ```
 
-File and directory names must remain compatible with the repository DOS 8.3 naming convention.
+File and directory names referenced from inside DOS must remain compatible with DOS 8.3 naming. Host only paths, such as the directory mounted as drive D, do not have this restriction.
 
 ## 4. Source Architecture
 
@@ -178,20 +178,23 @@ A normal successful build ends with a summary equivalent to:
 ```text
 Build summary
 =============
-TASM calls : 3
-TLINK calls: 3
-Warnings   : 0
-Errors     : 0
+Build                     : SUCCESS
+    Defined Build Steps   : 7
+    Completed Build Steps : 7
+    Failed Build Steps    : NONE
+Warnings                  : 0
+Errors                    : 0
 
-Overall result: PASS
+Overall result            : PASS
 ```
 
 For the normal repository build, successful validation requires:
 
 ```text
 build.sh exit status = 0
-TASM calls           = 3
-TLINK calls          = 3
+Build                = SUCCESS
+Defined Build Steps  = Completed Build Steps
+Failed Build Steps   = NONE
 Warnings             = 0
 Errors               = 0
 Overall result        = PASS
@@ -223,11 +226,19 @@ A successful current test run has a summary equivalent to:
 Test summary
 ============
 Smoke Test            : SUCCESS
-    Defined Tests     : 144
-    Executed Tests    : 144
+    Defined Tests     : 161
+    Executed Tests    : 161
     Failed Tests      : NONE
 SAVECONFIG Test       : SUCCESS
 Hardware Limit Test   : SUCCESS
+PC Interrupt Controller Test : SUCCESS
+    Defined Tests     : 3
+    Executed Tests    : 3
+    Failed Tests      : NONE
+PnP BIOS Test          : SUCCESS
+    Defined Tests     : 4
+    Executed Tests    : 4
+    Failed Tests      : NONE
 
 Overall result        : PASS
 ```
@@ -245,6 +256,8 @@ Defined Tests               = Executed Tests
 Failed Tests                = NONE
 SAVECONFIG Test             = SUCCESS
 Hardware Limit Test         = SUCCESS
+PC Interrupt Controller Test = SUCCESS
+PnP BIOS Test               = SUCCESS
 Overall result              = PASS
 ```
 
@@ -299,7 +312,7 @@ Forbidden examples include:
 ```
 
 ```text
-./test.sh && cat TEST.LOG
+./test.sh && cat LOGS/TEST/TEST.LOG
 ```
 
 ```text
@@ -307,11 +320,11 @@ Forbidden examples include:
 ```
 
 ```text
-./test.sh; ret=$?; cat TEST.LOG; exit $ret
+./test.sh; ret=$?; cat LOGS/TEST/TEST.LOG; exit $ret
 ```
 
 ```text
-./build.sh; cat BUILD.LOG
+./build.sh; cat LOGS/BUILD/BUILD.LOG
 ```
 
 Run each script by itself and wait for it to finish.
@@ -350,9 +363,9 @@ RUN_SMOKE=0 RUN_SAVECONFIG=0 RUN_HWLIMIT=0 RUN_PIC=1 RUN_PNPBIOS=0 ./test.sh
 
 ### 5.6 Log handling
 
-`build.sh` emits the contents of `BUILD.LOG` as part of its normal output.
+`build.sh` emits the contents of `LOGS/BUILD/BUILD.LOG` as part of its normal output.
 
-`test.sh` emits the contents of `TEST.LOG` as part of its normal output.
+`test.sh` emits the contents of `LOGS/TEST/TEST.LOG` as part of its normal output.
 
 Do not dump or `cat` either main log again merely to duplicate output already emitted by the corresponding script.
 
@@ -360,7 +373,7 @@ Use the emitted summaries as the primary concise validation result.
 
 Inspect the preceding emitted log content when the summary indicates a failure, when the summary is incomplete or inconsistent, or when details are needed to diagnose a problem.
 
-Additional regression logs under `ARTIFACT/` must be inspected separately when they are relevant to the changed functionality or necessary to establish the validation result.
+Additional regression logs under `LOGS/TEST/ARTIFACT/` must be inspected separately when they are relevant to the changed functionality or necessary to establish the validation result.
 
 Do not treat the process exit status alone as proof of complete validation.
 
@@ -444,9 +457,12 @@ DOS `FIND` treats a `/` character in its search string as a switch introducer, n
 
 ## 8. Line Ending Requirements
 
-Files consumed directly by DOS tooling require CRLF line endings in the working tree:
+DOS source files, build files and distribution documentation use CRLF line endings in the working tree:
 
 ```text
+SRC/*.ASM
+SRC/*.INC
+SRC/*.TXT
 *.BAT
 *.MK
 MAKEFILE
@@ -456,6 +472,6 @@ This is enforced by `.gitattributes`.
 
 Do not manually normalize these files to LF.
 
-The remaining source and documentation files use LF.
+Python scripts, shell scripts and Markdown documentation use LF.
 
 If another DOS consumed file type is introduced and requires CRLF, update `.gitattributes` accordingly.

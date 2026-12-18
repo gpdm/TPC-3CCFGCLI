@@ -389,6 +389,6 @@ document:
   not invented to satisfy an application path.
 
 Testing procedures that exercise this model are documented in
-[TESTING.md](TESTING.md) and, for physical hardware, [HWCTEST.md](../HWCTEST.md).
+[TESTING.md](TESTING.md) and, for physical hardware, [HWCTEST.md](../../harness/hwc/HWCTEST.md).
 This document describes the model itself, not the test inventory built on
 top of it.

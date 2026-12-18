@@ -8,18 +8,18 @@ No single test suite is intended to prove every aspect of the program.
 
 The current framework consists primarily of:
 
-* `TEST.MK`
-* `TEST.BAT`
+* `harness/test/TEST.MK`
+* `harness/test/TEST.BAT`
 * `test.sh`
-* `autoexec-test`
-* `3CSEED.EXE`
-* `3CHWMOCK.EXE`
-* `HWCTEST.BAT`
-* `HWCREAD.MK`
-* `HWCWRITE.MK`
-* `HWCLIB.MK`
-* `TESTHWL.BAT`
-* `autoexec-testhwl.template`
+* `harness/test/autoexec-test`
+* `OUT/BIN/3CSEED.EXE`
+* `OUT/BIN/3CHWMOCK.EXE`
+* `harness/hwc/HWCTEST.BAT`
+* `harness/hwc/HWCREAD.MK`
+* `harness/hwc/HWCWRITE.MK`
+* `harness/hwc/HWCLIB.MK`
+* `harness/test/TESTHWL.BAT`
+* `harness/test/autoexec-testhwl.template`
 
 These layers provide different kinds of evidence:
 
@@ -145,10 +145,10 @@ Conceptually:
 
 ```text
 TEST
-    -> MAKE -f TEST.MK smoke
+    -> MAKE -f \HARNESS\TEST\TEST.MK smoke
 
 TEST some-target
-    -> MAKE -f TEST.MK some-target
+    -> MAKE -f \HARNESS\TEST\TEST.MK some-target
 ```
 
 The batch file contains no test semantics itself.
@@ -160,6 +160,8 @@ Those belong to `TEST.MK`.
 The normal DOSBox X regression configuration:
 
 * mounts the repository as drive C
+* mounts `harness/test/asserters/` as drive D
+* adds the tools, harness, asserters and `OUT\BIN` to PATH
 * enters drive C
 * calls `TEST`
 * exits DOSBox X when the test run ends
@@ -293,7 +295,7 @@ Typical structure:
 
 ```text
 run command
-capture output into ARTIFACT\TNNNN.LOG
+capture output into LOGS\TEST\ARTIFACT\TNNNN.LOG
 FIND expected text
 ```
 
@@ -582,6 +584,10 @@ The standard host sequence is:
 2. SAVECONFIG line length assertion
 
 3. hardware memory limit tests
+
+4. PC interrupt controller tests
+
+5. PnP BIOS tests
 ```
 
 The shell uses success chaining between these stages.
@@ -600,19 +606,25 @@ defined test count equals executed test count
 SAVECONFIG host assertion completed
 
 all hardware limit cases completed
+
+PIC tests completed
+
+PnP BIOS tests completed
 ```
 
 ## 24. Test Logs And Artifacts
 
-`TEST.LOG` is the overall regression progress and result log.
+`LOGS/TEST/TEST.LOG` is the overall regression progress and result log.
 
 Individual numbered tests normally write their command output to:
 
 ```text
-ARTIFACT\TNNNN.LOG
+LOGS\TEST\ARTIFACT\TNNNN.LOG
 ```
 
 Additional generated artifacts include restore batch files and memory limit logs.
+The JUnit report is `LOGS/TEST/TEST.JUNIT.XML`. Automated test logs are kept
+as GitHub workflow artifacts; the HWC logs under `LOGS/HWC/` remain tracked.
 
 This separation is intentional.
 
@@ -636,15 +648,9 @@ The normal `test.sh` path does not rebuild the binaries before running the smoke
 
 It assumes the binaries to be tested already exist.
 
-`TEST.MK` does contain a separate:
-
-```text
-test-build
-```
-
-target that performs a build before `smoke-core`.
-
-The project also has separate host build orchestration.
+The project has separate host build orchestration through `build.sh`.
+The GitHub build workflow calls the test workflow only after a successful build
+and passes the built executables as a workflow artifact.
 
 Build validation and regression validation should therefore not be described as one inseparable operation.
 
@@ -690,7 +696,7 @@ readback through an independent process, rather than only through the
 in-process result of the CONFIGURE command itself.
 
 The full entry point, detection, and dispatch mechanics are documented in
-[HWCTEST.md](../HWCTEST.md).
+[HWCTEST.md](../../harness/hwc/HWCTEST.md).
 
 ## 27. What Real Hardware Conformance Proves
 
@@ -741,7 +747,7 @@ not yet select them: ROM runs currently report `NOT IMPLEMENTED` for
 supported models and `NOT SUPPORTED` for the 3C509B TPO.
 
 The complete, authoritative test matrix, per-model baseline and test values,
-and exact assertions are documented in [HWCTEST.md](../HWCTEST.md).
+and exact assertions are documented in [HWCTEST.md](../../harness/hwc/HWCTEST.md).
 
 ## 29. Real Hardware Preservation And Restoration
 
@@ -772,7 +778,7 @@ command to run manually once the suite has finished.
 
 Real hardware tests use configurable default and test values, for example a
 baseline IRQ/I-O-base/transceiver combination and a distinct primary test
-value for each property (see [HWCTEST.md](../HWCTEST.md) for the exact
+value for each property (see [HWCTEST.md](../../harness/hwc/HWCTEST.md) for the exact
 current values).
 
 These values must be appropriate and conflict free on the physical machine.
@@ -781,29 +787,21 @@ Unlike the mock suite, the hardware test environment cannot assume that
 arbitrary ISA resources are safe. The operator remains responsible for
 choosing suitable test resources.
 
-## 31. `TEST.MK real` Is Not The Hardware Conformance Suite
+## 31. Mock Regression Is Not The Hardware Conformance Suite
 
-`TEST.MK` contains a `real` target that substitutes:
-
-```text
-BINAPP = OUT\BIN\3CCFGCLI.EXE
-```
-
-for the mock executable.
-
-However, the smoke suite itself contains extensive `3CSEED` fixture assumptions, including synthetic adapters, capability variants, Option ROM models, and multi adapter states.
+The smoke suite contains extensive `3CSEED` fixture assumptions, including synthetic adapters, capability variants, Option ROM models, and multi adapter states.
 
 Changing only `BINAPP` does not reproduce those fixtures on physical hardware.
 
 The same smoke suite also contains write tests that would modify the physical adapter.
 
-Therefore the `TEST.MK real` target must not be treated as equivalent to the
+Therefore substituting the real executable for the mock executable must not be treated as equivalent to the
 dedicated HWC suite (`HWCTEST.BAT`, `HWCREAD.MK`, `HWCWRITE.MK`) or as
 authoritative real hardware conformance evidence.
 
 The dedicated real hardware architecture is `HWCTEST.BAT` together with
 `HWCREAD.MK`/`HWCWRITE.MK`/`HWCLIB.MK`, documented in
-[HWCTEST.md](../HWCTEST.md).
+[HWCTEST.md](../../harness/hwc/HWCTEST.md).
 
 ## 32. Known HWCTEST.BAT Documentation Quirk
 
@@ -813,7 +811,7 @@ The actual dispatch label and working command are `WRITEROM`.
 
 This is a known cosmetic defect in the batch file's own help text, not a
 behavioral difference; it is recorded here and in
-[HWCTEST.md](../HWCTEST.md) so it is not mistaken for an undocumented verb.
+[HWCTEST.md](../../harness/hwc/HWCTEST.md) so it is not mistaken for an undocumented verb.
 
 ## 33. Hardware Limit Testing
 
@@ -830,7 +828,7 @@ The hardware limit phase is separate from the functional regression suite.
 For each size it generates a temporary DOSBox X configuration from:
 
 ```text
-autoexec-testhwl.template
+harness/test/autoexec-testhwl.template
 ```
 
 The configuration explicitly selects:
@@ -1066,7 +1064,7 @@ The following rules are mandatory for future test framework changes.
 
 24. Real hardware test values must be chosen with target machine resource conflicts in mind.
 
-25. The `TEST.MK real` substitution target must not be treated as equivalent to the dedicated HWC methodology.
+25. Substituting the real executable for the mock executable must not be treated as equivalent to the dedicated HWC methodology.
 
 26. Test coverage must follow project architecture and scope rather than blindly reproducing every feature of the original utility.
 
