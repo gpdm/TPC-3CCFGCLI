@@ -47,7 +47,7 @@ jobs:
       - name: Install Dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y xvfb xauth python3-venv
+          sudo apt-get install -y xvfb xauth python3-venv upx-ucl
           sudo snap install dosbox-x          
 
       - name: Install uv
@@ -63,7 +63,6 @@ jobs:
           if [ -f BuildTools/PKLITE/PKLITE.EXE ]; then
             cp -a BuildTools/PKLITE/. DOSUTILS/PKLITE/
           fi
-
 
       - name: Build 3CCFGCLI
         run: |
@@ -81,6 +80,11 @@ jobs:
           cp SRC/README.TXT OUT/BIN/README.TXT
           # LICENSE not currently included yet
           # cp LICENSE OUT/BIN/LICENSE.TXT
+
+      - name: Compress 3CCFGCLI with UPX
+        run: |
+          upx --8086 --best -o OUT/BIN/UPX/3CCFGCLI.EXE OUT/BIN/3CCFGCLI.EXE
+          upx -t OUT/BIN/UPX/3CCFGCLI.EXE
 
       - name: Render build report
         uses: dorny/test-reporter@v3
@@ -117,6 +121,7 @@ jobs:
             OUT/BIN/3CHWMOCK.EXE
             OUT/BIN/3CSEED.EXE
             OUT/BIN/PKLITE/3CCFGCLI.EXE
+            OUT/BIN/UPX/3CCFGCLI.EXE            
           if-no-files-found: error
 
   test:

@@ -3,3 +3,4 @@
 # Except this .gitignore file itself
 !.gitignore
 !PKLITE
+!UPX
