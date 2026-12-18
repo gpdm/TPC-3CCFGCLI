@@ -12,7 +12,7 @@ set -u
 # binaries produces bogus results. Both scripts therefore serialize on one
 # common lock file. This implementation must stay identical in both scripts.
 # ---------------------------------------------------------------------------
-LOCK_FILE="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )/.3CCFG.LOCK"
+LOCK_FILE="/tmp/.3CCFG.LOCK"
 LOCK_NOTIFY_INTERVAL=15
 LOCK_HELD=0
 
