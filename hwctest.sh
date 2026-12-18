@@ -13,11 +13,11 @@ set -eo pipefail
 LOG_ROOT="./LOGS"
 HWC_ROOT="${LOG_ROOT}/HWC"
 
-HWCREAD_MK="HWCREAD.MK"
-HWCWRITE_MK="HWCWRITE.MK"
-TEST_MK="TEST.MK"
+HWCREAD_MK="harness/hwc/HWCREAD.MK"
+HWCWRITE_MK="harness/hwc/HWCWRITE.MK"
+TEST_MK="harness/test/TEST.MK"
 TESTREPORT="testreport.py"
-AUTOEXEC_TEST="autoexec-test"
+AUTOEXEC_TEST="harness/test/autoexec-test"
 DOSBOX_BIN=${DOSBOX_BIN:-/Applications/DOSBox-X.app/Contents/MacOS/dosbox-x}
 
 CARD_TYPES=(BTP BCOAX BCOMBO BTPO BTPC TP COAX COMBO TPO TPC MULTI)
@@ -614,7 +614,7 @@ update_junit_reports()
             [[ -f "$logfile" ]] || continue
 
             # derive MK file from log, because it always maps 1:1
-            makefile="$(basename "$logfile" .LOG).MK"
+            makefile="harness/hwc/$(basename "$logfile" .LOG).MK"
 
             echo "Generating report for $logfile"
             if ! uv run "$TESTREPORT" \

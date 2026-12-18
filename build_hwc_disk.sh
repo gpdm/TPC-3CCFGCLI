@@ -157,10 +157,10 @@ copy_payload()
         "DOSUTILS/STUFFIT/STUFFIT.COM" \
         "OUT/BIN/3CCFGCLI.EXE" \
         "DOSUTILS/UTILS/CHKMEM.COM" \
-        "HWCREAD.MK" \
-        "HWCTEST.BAT" \
-        "HWCWRITE.MK" \
-        "HWCLIB.MK" \
+        "harness/hwc/HWCREAD.MK" \
+        "harness/hwc/HWCTEST.BAT" \
+        "harness/hwc/HWCWRITE.MK" \
+        "harness/hwc/HWCLIB.MK" \
         ::
 }
 
