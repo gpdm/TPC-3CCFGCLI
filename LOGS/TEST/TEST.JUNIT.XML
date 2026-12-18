@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<testsuites name="3CCFGCLI Test Results 2026-10-31T19:39:36.998807+01:00" tests="172" failures="0" errors="0" skipped="0" time="0.0">
+<testsuites name="3CCFGCLI Test Results 2026-12-18T11:45:08.545869+01:00" tests="172" failures="1" errors="0" skipped="129" time="0.0">
 	<testsuite name="LISTING: Verify general card listing behaviour" tests="2" errors="0" failures="0" skipped="0" time="0">
 		<properties>
 			<property name="header_id" value="t01xx"/>
@@ -276,7 +276,7 @@
 			</properties>
 		</testcase>
 	</testsuite>
-	<testsuite name="OPTIMIZE_CHANGE: Verify Workload Optimization change behaviour" tests="5" errors="0" failures="0" skipped="0" time="0">
+	<testsuite name="OPTIMIZE_CHANGE: Verify Workload Optimization change behaviour" tests="5" errors="0" failures="1" skipped="2" time="0">
 		<properties>
 			<property name="header_id" value="t09xx"/>
 			<property name="description" value="Verify Workload Optimization change behaviour"/>
@@ -298,21 +298,22 @@
 				<property name="description" value="CONFIGURE /OPTIMIZE transition to SERVER"/>
 				<property name="artifact" value="ARTIFACT/T0903.LOG"/>
 			</properties>
+			<failure message="PASSED marker missing" type="assertion">t0903 started at line 96 of the test log, but no PASSED marker was emitted.</failure>
 		</testcase>
 		<testcase name="t0904: CONFIGURE /OPTIMIZE transition to DOS" classname="OPTIMIZE_CHANGE">
 			<properties>
 				<property name="description" value="CONFIGURE /OPTIMIZE transition to DOS"/>
-				<property name="artifact" value="ARTIFACT/T0904.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t0905: unchanged CONFIGURE /OPTIMIZE:SERVER" classname="OPTIMIZE_CHANGE">
 			<properties>
 				<property name="description" value="unchanged CONFIGURE /OPTIMIZE:SERVER"/>
-				<property name="artifact" value="ARTIFACT/T0905.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 	</testsuite>
-	<testsuite name="BOOTROM_CHANGE: Verify boot ROM change behaviour" tests="31" errors="0" failures="0" skipped="0" time="0">
+	<testsuite name="BOOTROM_CHANGE: Verify boot ROM change behaviour" tests="31" errors="0" failures="0" skipped="31" time="0">
 		<properties>
 			<property name="header_id" value="t11xx"/>
 			<property name="description" value="Verify boot ROM change behaviour"/>
@@ -320,191 +321,191 @@
 		<testcase name="t1101: CONFIGURE /BADDRESS minimum valid address with /BSIZE:16" classname="BOOTROM_CHANGE">
 			<properties>
 				<property name="description" value="CONFIGURE /BADDRESS minimum valid address with /BSIZE:16"/>
-				<property name="artifact" value="ARTIFACT/T1101.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1102: CONFIGURE /BSIZE then /BADDRESS ordering" classname="BOOTROM_CHANGE">
 			<properties>
 				<property name="description" value="CONFIGURE /BSIZE then /BADDRESS ordering"/>
-				<property name="artifact" value="ARTIFACT/T1102.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1104: /BSIZE:DISABLED succeeds without a detected Boot ROM" classname="BOOTROM_CHANGE">
 			<properties>
 				<property name="description" value="/BSIZE:DISABLED succeeds without a detected Boot ROM"/>
-				<property name="artifact" value="ARTIFACT/T1104.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1105: CONFIGURE /BADDRESS out-of-range address" classname="BOOTROM_CHANGE">
 			<properties>
 				<property name="description" value="CONFIGURE /BADDRESS out-of-range address"/>
-				<property name="artifact" value="ARTIFACT/T1105.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1106: CONFIGURE /BADDRESS non-aligned address" classname="BOOTROM_CHANGE">
 			<properties>
 				<property name="description" value="CONFIGURE /BADDRESS non-aligned address"/>
-				<property name="artifact" value="ARTIFACT/T1106.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1107: CONFIGURE /BSIZE invalid value" classname="BOOTROM_CHANGE">
 			<properties>
 				<property name="description" value="CONFIGURE /BSIZE invalid value"/>
-				<property name="artifact" value="ARTIFACT/T1107.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1108: CONFIGURE /BSIZE alone (real size) is rejected (pairing rule)" classname="BOOTROM_CHANGE">
 			<properties>
 				<property name="description" value="CONFIGURE /BSIZE alone (real size) is rejected (pairing rule)"/>
-				<property name="artifact" value="ARTIFACT/T1108.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1109: CONFIGURE /BADDRESS alone is rejected (pairing rule)" classname="BOOTROM_CHANGE">
 			<properties>
 				<property name="description" value="CONFIGURE /BADDRESS alone is rejected (pairing rule)"/>
-				<property name="artifact" value="ARTIFACT/T1109.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1110: /BADDRESS combined with /BSIZE:DISABLED is rejected" classname="BOOTROM_CHANGE">
 			<properties>
 				<property name="description" value="/BADDRESS combined with /BSIZE:DISABLED is rejected"/>
-				<property name="artifact" value="ARTIFACT/T1110.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1111: TPO adapters have no Boot ROM support" classname="BOOTROM_CHANGE">
 			<properties>
 				<property name="description" value="TPO adapters have no Boot ROM support"/>
-				<property name="artifact" value="ARTIFACT/T1111.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1114: CONFIGURE 8K at C0000 is rejected" classname="BOOTROM_CHANGE">
 			<properties>
 				<property name="description" value="CONFIGURE 8K at C0000 is rejected"/>
-				<property name="artifact" value="ARTIFACT/T1114.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1115: CONFIGURE 8K at C2000" classname="BOOTROM_CHANGE">
 			<properties>
 				<property name="description" value="CONFIGURE 8K at C2000"/>
-				<property name="artifact" value="ARTIFACT/T1115.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1116: CONFIGURE 16K at C2000 is rejected" classname="BOOTROM_CHANGE">
 			<properties>
 				<property name="description" value="CONFIGURE 16K at C2000 is rejected"/>
-				<property name="artifact" value="ARTIFACT/T1116.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1117: CONFIGURE 32K 3C509B at C4000" classname="BOOTROM_CHANGE">
 			<properties>
 				<property name="description" value="CONFIGURE 32K 3C509B at C4000"/>
-				<property name="artifact" value="ARTIFACT/T1117.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1118: CONFIGURE 32K 3C509B at DC000" classname="BOOTROM_CHANGE">
 			<properties>
 				<property name="description" value="CONFIGURE 32K 3C509B at DC000"/>
-				<property name="artifact" value="ARTIFACT/T1118.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1119: INT change not destroying Boot ROM Size Valid flag" classname="BOOTROM_CHANGE">
 			<properties>
 				<property name="description" value="INT change not destroying Boot ROM Size Valid flag"/>
-				<property name="artifact" value="ARTIFACT/T1119.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1120: rejected Boot ROM config reports Size Valid = no" classname="BOOTROM_CHANGE">
 			<properties>
 				<property name="description" value="rejected Boot ROM config reports Size Valid = no"/>
-				<property name="artifact" value="ARTIFACT/T1120.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1126: no-ROM seed rejects Boot ROM while preserving IOBASE" classname="BOOTROM_CHANGE">
 			<properties>
 				<property name="description" value="no-ROM seed rejects Boot ROM while preserving IOBASE"/>
-				<property name="artifact" value="ARTIFACT/T1126.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1127: no-ROM combo seed rejects Boot ROM while preserving TR" classname="BOOTROM_CHANGE">
 			<properties>
 				<property name="description" value="no-ROM combo seed rejects Boot ROM while preserving TR"/>
-				<property name="artifact" value="ARTIFACT/T1127.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1128: final live Boot ROM verification after accepted 8K commit" classname="BOOTROM_CHANGE">
 			<properties>
 				<property name="description" value="final live Boot ROM verification after accepted 8K commit"/>
-				<property name="artifact" value="ARTIFACT/T1128.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1129: final live Boot ROM verification after accepted 16K commit" classname="BOOTROM_CHANGE">
 			<properties>
 				<property name="description" value="final live Boot ROM verification after accepted 16K commit"/>
-				<property name="artifact" value="ARTIFACT/T1129.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1130: final live Boot ROM verification after accepted 32K commit" classname="BOOTROM_CHANGE">
 			<properties>
 				<property name="description" value="final live Boot ROM verification after accepted 32K commit"/>
-				<property name="artifact" value="ARTIFACT/T1130.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1131: live Boot ROM verification uses final IOBASE after migration" classname="BOOTROM_CHANGE">
 			<properties>
 				<property name="description" value="live Boot ROM verification uses final IOBASE after migration"/>
-				<property name="artifact" value="ARTIFACT/T1131.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1132: accepted Boot ROM with /TR leaves transceiver state undisturbed" classname="BOOTROM_CHANGE">
 			<properties>
 				<property name="description" value="accepted Boot ROM with /TR leaves transceiver state undisturbed"/>
-				<property name="artifact" value="ARTIFACT/T1132.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1133: enabled Boot ROM can be fully disabled and verified" classname="BOOTROM_CHANGE">
 			<properties>
 				<property name="description" value="enabled Boot ROM can be fully disabled and verified"/>
-				<property name="artifact" value="ARTIFACT/T1133.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1134: rejected Boot ROM skips final live verification" classname="BOOTROM_CHANGE">
 			<properties>
 				<property name="description" value="rejected Boot ROM skips final live verification"/>
-				<property name="artifact" value="ARTIFACT/T1134.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1135: combined Boot ROM + /PNP transaction" classname="BOOTROM_CHANGE">
 			<properties>
 				<property name="description" value="combined Boot ROM + /PNP transaction"/>
-				<property name="artifact" value="ARTIFACT/T1135.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1136: idempotent Boot ROM re-request reports no changes" classname="BOOTROM_CHANGE">
 			<properties>
 				<property name="description" value="idempotent Boot ROM re-request reports no changes"/>
-				<property name="artifact" value="ARTIFACT/T1136.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1137: /VERBOSE dumps the 16K Boot ROM header" classname="BOOTROM_CHANGE">
 			<properties>
 				<property name="description" value="/VERBOSE dumps the 16K Boot ROM header"/>
-				<property name="artifact" value="ARTIFACT/T1137.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1138: without /VERBOSE no Boot ROM header dump is emitted" classname="BOOTROM_CHANGE">
 			<properties>
 				<property name="description" value="without /VERBOSE no Boot ROM header dump is emitted"/>
-				<property name="artifact" value="ARTIFACT/T1138.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1140: 3C509B Boot ROM PnP resource synchronization" classname="BOOTROM_CHANGE">
 			<properties>
 				<property name="description" value="3C509B Boot ROM PnP resource synchronization"/>
-				<property name="artifact" value="ARTIFACT/T1140.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 	</testsuite>
-	<testsuite name="XCVR_CHANGE: Verify transceiver change behaviour" tests="10" errors="0" failures="0" skipped="0" time="0">
+	<testsuite name="XCVR_CHANGE: Verify transceiver change behaviour" tests="10" errors="0" failures="0" skipped="10" time="0">
 		<properties>
 			<property name="header_id" value="t12xx"/>
 			<property name="description" value="Verify transceiver change behaviour"/>
@@ -512,65 +513,65 @@
 		<testcase name="t1201: CONFIGURE /TR:TP on 3C509B-TP (should succeed)" classname="XCVR_CHANGE">
 			<properties>
 				<property name="description" value="CONFIGURE /TR:TP on 3C509B-TP (should succeed)"/>
-				<property name="artifact" value="ARTIFACT/T1201.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1202: CONFIGURE /TR:AUI on 3C509B-TP (should succeed)" classname="XCVR_CHANGE">
 			<properties>
 				<property name="description" value="CONFIGURE /TR:AUI on 3C509B-TP (should succeed)"/>
-				<property name="artifact" value="ARTIFACT/T1202.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1203: CONFIGURE /TR:COAX on 3C509B-TP is rejected" classname="XCVR_CHANGE">
 			<properties>
 				<property name="description" value="CONFIGURE /TR:COAX on 3C509B-TP is rejected"/>
-				<property name="artifact" value="ARTIFACT/T1203.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1204: CONFIGURE /TR:AUTO on 3C509B-TP (should succeed)" classname="XCVR_CHANGE">
 			<properties>
 				<property name="description" value="CONFIGURE /TR:AUTO on 3C509B-TP (should succeed)"/>
-				<property name="artifact" value="ARTIFACT/T1204.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1205: CONFIGURE /TR:AUI to /TR:TP transition on 3C509B-COMBO" classname="XCVR_CHANGE">
 			<properties>
 				<property name="description" value="CONFIGURE /TR:AUI to /TR:TP transition on 3C509B-COMBO"/>
-				<property name="artifact" value="ARTIFACT/T1205.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1207: CONFIGURE /TR:COAX on 3C509B-COMBO (should succeed)" classname="XCVR_CHANGE">
 			<properties>
 				<property name="description" value="CONFIGURE /TR:COAX on 3C509B-COMBO (should succeed)"/>
-				<property name="artifact" value="ARTIFACT/T1207.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1208: CONFIGURE /TR:COAX on 3C509B-TPC (should succeed)" classname="XCVR_CHANGE">
 			<properties>
 				<property name="description" value="CONFIGURE /TR:COAX on 3C509B-TPC (should succeed)"/>
-				<property name="artifact" value="ARTIFACT/T1208.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1209: CONFIGURE /TR:AUTO on TP+BNC capabilities succeeds" classname="XCVR_CHANGE">
 			<properties>
 				<property name="description" value="CONFIGURE /TR:AUTO on TP+BNC capabilities succeeds"/>
-				<property name="artifact" value="ARTIFACT/T1209.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1210: 3C509B-TPO /TR:AUTO rejected (TPO excluded from auto-select)" classname="XCVR_CHANGE">
 			<properties>
 				<property name="description" value="3C509B-TPO /TR:AUTO rejected (TPO excluded from auto-select)"/>
-				<property name="artifact" value="ARTIFACT/T1210.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1211: /XCVR alias: behaves identically to /TR:TP" classname="XCVR_CHANGE">
 			<properties>
 				<property name="description" value="/XCVR alias: behaves identically to /TR:TP"/>
-				<property name="artifact" value="ARTIFACT/T1211.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 	</testsuite>
-	<testsuite name="CLI_PARSER: Verify CLI parser behaviour" tests="18" errors="0" failures="0" skipped="0" time="0">
+	<testsuite name="CLI_PARSER: Verify CLI parser behaviour" tests="18" errors="0" failures="0" skipped="18" time="0">
 		<properties>
 			<property name="header_id" value="t13xx"/>
 			<property name="description" value="Verify CLI parser behaviour"/>
@@ -578,113 +579,113 @@
 		<testcase name="t1301: HELP command prints CLI help screen" classname="CLI_PARSER">
 			<properties>
 				<property name="description" value="HELP command prints CLI help screen"/>
-				<property name="artifact" value="ARTIFACT/T1301.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1302: CONFIGURE parser accepts '-' switch introducers" classname="CLI_PARSER">
 			<properties>
 				<property name="description" value="CONFIGURE parser accepts '-' switch introducers"/>
-				<property name="artifact" value="ARTIFACT/T1302.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1303: CONFIGURE parser accepts '=' value separators" classname="CLI_PARSER">
 			<properties>
 				<property name="description" value="CONFIGURE parser accepts '=' value separators"/>
-				<property name="artifact" value="ARTIFACT/T1303.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1304: CONFIGURE with no property is rejected" classname="CLI_PARSER">
 			<properties>
 				<property name="description" value="CONFIGURE with no property is rejected"/>
-				<property name="artifact" value="ARTIFACT/T1304.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1305: invalid verb shows help screen" classname="CLI_PARSER">
 			<properties>
 				<property name="description" value="invalid verb shows help screen"/>
-				<property name="artifact" value="ARTIFACT/T1305.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1306: LIST token boundaries" classname="CLI_PARSER">
 			<properties>
 				<property name="description" value="LIST token boundaries"/>
-				<property name="artifact" value="ARTIFACT/T1306.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1307: SAVECONFIG token boundaries and arguments" classname="CLI_PARSER">
 			<properties>
 				<property name="description" value="SAVECONFIG token boundaries and arguments"/>
-				<property name="artifact" value="ARTIFACT/T1307.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1308: CONFIGURE token boundaries and arguments" classname="CLI_PARSER">
 			<properties>
 				<property name="description" value="CONFIGURE token boundaries and arguments"/>
-				<property name="artifact" value="ARTIFACT/T1308.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1309: leading spaces and tabs before command verbs" classname="CLI_PARSER">
 			<properties>
 				<property name="description" value="leading spaces and tabs before command verbs"/>
-				<property name="artifact" value="ARTIFACT/T1309.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1310: truncated verb shows help screen" classname="CLI_PARSER">
 			<properties>
 				<property name="description" value="truncated verb shows help screen"/>
-				<property name="artifact" value="ARTIFACT/T1310.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1311: empty command line prints help screen" classname="CLI_PARSER">
 			<properties>
 				<property name="description" value="empty command line prints help screen"/>
-				<property name="artifact" value="ARTIFACT/T1311.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1312: unknown option without value is invalid" classname="CLI_PARSER">
 			<properties>
 				<property name="description" value="unknown option without value is invalid"/>
-				<property name="artifact" value="ARTIFACT/T1312.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1313: unknown option with empty value is invalid" classname="CLI_PARSER">
 			<properties>
 				<property name="description" value="unknown option with empty value is invalid"/>
-				<property name="artifact" value="ARTIFACT/T1313.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1314: unknown dash option with empty value is invalid" classname="CLI_PARSER">
 			<properties>
 				<property name="description" value="unknown dash option with empty value is invalid"/>
-				<property name="artifact" value="ARTIFACT/T1314.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1315: lone switch introducer is invalid" classname="CLI_PARSER">
 			<properties>
 				<property name="description" value="lone switch introducer is invalid"/>
-				<property name="artifact" value="ARTIFACT/T1315.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1316: known property without value is missing value" classname="CLI_PARSER">
 			<properties>
 				<property name="description" value="known property without value is missing value"/>
-				<property name="artifact" value="ARTIFACT/T1316.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1317: known property with empty value is missing value" classname="CLI_PARSER">
 			<properties>
 				<property name="description" value="known property with empty value is missing value"/>
-				<property name="artifact" value="ARTIFACT/T1317.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1318: ADAPTERNUM without value is missing value" classname="CLI_PARSER">
 			<properties>
 				<property name="description" value="ADAPTERNUM without value is missing value"/>
-				<property name="artifact" value="ARTIFACT/T1318.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 	</testsuite>
-	<testsuite name="COMBINED_TRANSACTIONS: Verify combined transactions" tests="6" errors="0" failures="0" skipped="0" time="0">
+	<testsuite name="COMBINED_TRANSACTIONS: Verify combined transactions" tests="6" errors="0" failures="0" skipped="6" time="0">
 		<properties>
 			<property name="header_id" value="t14xx"/>
 			<property name="description" value="Verify combined transactions"/>
@@ -692,41 +693,41 @@
 		<testcase name="t1401: combined CONFIGURE /IOBASE+/INT transaction" classname="COMBINED_TRANSACTIONS">
 			<properties>
 				<property name="description" value="combined CONFIGURE /IOBASE+/INT transaction"/>
-				<property name="artifact" value="ARTIFACT/T1401.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1402: combined CONFIGURE /MODEM+/FULLDUPLEX transaction" classname="COMBINED_TRANSACTIONS">
 			<properties>
 				<property name="description" value="combined CONFIGURE /MODEM+/FULLDUPLEX transaction"/>
-				<property name="artifact" value="ARTIFACT/T1402.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1403: combined CONFIGURE /IOBASE+/TR on 3C509B-Combo" classname="COMBINED_TRANSACTIONS">
 			<properties>
 				<property name="description" value="combined CONFIGURE /IOBASE+/TR on 3C509B-Combo"/>
-				<property name="artifact" value="ARTIFACT/T1403.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1405: combined CONFIGURE /OPTIMIZE+/MODEM transaction" classname="COMBINED_TRANSACTIONS">
 			<properties>
 				<property name="description" value="combined CONFIGURE /OPTIMIZE+/MODEM transaction"/>
-				<property name="artifact" value="ARTIFACT/T1405.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1406: combined CONFIGURE /TR:AUTO+/BADDRESS+/BSIZE on 3C509B-Combo" classname="COMBINED_TRANSACTIONS">
 			<properties>
 				<property name="description" value="combined CONFIGURE /TR:AUTO+/BADDRESS+/BSIZE on 3C509B-Combo"/>
-				<property name="artifact" value="ARTIFACT/T1406.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1407: combined CONFIGURE /PNP+/INT checksum domains" classname="COMBINED_TRANSACTIONS">
 			<properties>
 				<property name="description" value="combined CONFIGURE /PNP+/INT checksum domains"/>
-				<property name="artifact" value="ARTIFACT/T1407.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 	</testsuite>
-	<testsuite name="MULTI_NIC: Verify multi-NIC behaviour" tests="12" errors="0" failures="0" skipped="0" time="0">
+	<testsuite name="MULTI_NIC: Verify multi-NIC behaviour" tests="12" errors="0" failures="0" skipped="12" time="0">
 		<properties>
 			<property name="header_id" value="t15xx"/>
 			<property name="description" value="Verify multi-NIC behaviour"/>
@@ -734,77 +735,77 @@
 		<testcase name="t1502: multi-NIC CONFIGURE requires /ADAPTERNUM" classname="MULTI_NIC">
 			<properties>
 				<property name="description" value="multi-NIC CONFIGURE requires /ADAPTERNUM"/>
-				<property name="artifact" value="ARTIFACT/T1502.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1503: multi-NIC adapter selection changes only the targeted NIC" classname="MULTI_NIC">
 			<properties>
 				<property name="description" value="multi-NIC adapter selection changes only the targeted NIC"/>
-				<property name="artifact" value="ARTIFACT/T1503.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1504: multi-NIC duplicate final /IOBASE is accepted" classname="MULTI_NIC">
 			<properties>
 				<property name="description" value="multi-NIC duplicate final /IOBASE is accepted"/>
-				<property name="artifact" value="ARTIFACT/T1504.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1505: duplicate IOBASE selected migration succeeds" classname="MULTI_NIC">
 			<properties>
 				<property name="description" value="duplicate IOBASE selected migration succeeds"/>
-				<property name="artifact" value="ARTIFACT/T1505.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1506: duplicate IOBASE LIST uses cached capabilities" classname="MULTI_NIC">
 			<properties>
 				<property name="description" value="duplicate IOBASE LIST uses cached capabilities"/>
-				<property name="artifact" value="ARTIFACT/T1506.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1507: duplicate IOBASE persistent and FD transaction" classname="MULTI_NIC">
 			<properties>
 				<property name="description" value="duplicate IOBASE persistent and FD transaction"/>
-				<property name="artifact" value="ARTIFACT/T1507.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1508: duplicate IOBASE live IRQ activation" classname="MULTI_NIC">
 			<properties>
 				<property name="description" value="duplicate IOBASE live IRQ activation"/>
-				<property name="artifact" value="ARTIFACT/T1508.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1509: duplicate IOBASE live06 selector preservation" classname="MULTI_NIC">
 			<properties>
 				<property name="description" value="duplicate IOBASE live06 selector preservation"/>
-				<property name="artifact" value="ARTIFACT/T1509.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1511: duplicate IOBASE CONFIGURE targets adapter 1" classname="MULTI_NIC">
 			<properties>
 				<property name="description" value="duplicate IOBASE CONFIGURE targets adapter 1"/>
-				<property name="artifact" value="ARTIFACT/T1511.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1512: three duplicate IOBASE adapters remain independent" classname="MULTI_NIC">
 			<properties>
 				<property name="description" value="three duplicate IOBASE adapters remain independent"/>
-				<property name="artifact" value="ARTIFACT/T1512.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1513: duplicate current to occupied final IOBASE" classname="MULTI_NIC">
 			<properties>
 				<property name="description" value="duplicate current to occupied final IOBASE"/>
-				<property name="artifact" value="ARTIFACT/T1513.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1514: multi-NIC sequential selected access remains isolated" classname="MULTI_NIC">
 			<properties>
 				<property name="description" value="multi-NIC sequential selected access remains isolated"/>
-				<property name="artifact" value="ARTIFACT/T1514.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 	</testsuite>
-	<testsuite name="SAVECONFIG_TEST: Verify save configuration behaviour" tests="21" errors="0" failures="0" skipped="0" time="0">
+	<testsuite name="SAVECONFIG_TEST: Verify save configuration behaviour" tests="21" errors="0" failures="0" skipped="21" time="0">
 		<properties>
 			<property name="header_id" value="t16xx"/>
 			<property name="description" value="Verify save configuration behaviour"/>
@@ -812,131 +813,131 @@
 		<testcase name="t1602: SAVECONFIG rejects an empty /OUTPUTFILE value" classname="SAVECONFIG_TEST">
 			<properties>
 				<property name="description" value="SAVECONFIG rejects an empty /OUTPUTFILE value"/>
-				<property name="artifact" value="ARTIFACT/T1602.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1603: SAVECONFIG exports one restore line per multi-NIC adapter" classname="SAVECONFIG_TEST">
 			<properties>
 				<property name="description" value="SAVECONFIG exports one restore line per multi-NIC adapter"/>
-				<property name="artifact" value="ARTIFACT/T1603.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1606: SAVECONFIG keeps Boot ROM pair atomic in split restore commands" classname="SAVECONFIG_TEST">
 			<properties>
 				<property name="description" value="SAVECONFIG keeps Boot ROM pair atomic in split restore commands"/>
-				<property name="artifact" value="ARTIFACT/T1606.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1607: SAVECONFIG rejects unsupported percent EXECFILE forms" classname="SAVECONFIG_TEST">
 			<properties>
 				<property name="description" value="SAVECONFIG rejects unsupported percent EXECFILE forms"/>
-				<property name="artifact" value="ARTIFACT/T1607.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1608: SAVECONFIG rejects missing literal EXECFILE before creating output" classname="SAVECONFIG_TEST">
 			<properties>
 				<property name="description" value="SAVECONFIG rejects missing literal EXECFILE before creating output"/>
-				<property name="artifact" value="ARTIFACT/T1608.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1609: SAVECONFIG default EXECFILE dynamic splitting preserves options" classname="SAVECONFIG_TEST">
 			<properties>
 				<property name="description" value="SAVECONFIG default EXECFILE dynamic splitting preserves options"/>
-				<property name="artifact" value="ARTIFACT/T1609.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1610: SAVECONFIG %%1 conservative EXECFILE reservation" classname="SAVECONFIG_TEST">
 			<properties>
 				<property name="description" value="SAVECONFIG %%1 conservative EXECFILE reservation"/>
-				<property name="artifact" value="ARTIFACT/T1610.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1611: SAVECONFIG literal EXECFILE restore execution with disabled Boot ROM" classname="SAVECONFIG_TEST">
 			<properties>
 				<property name="description" value="SAVECONFIG literal EXECFILE restore execution with disabled Boot ROM"/>
-				<property name="artifact" value="ARTIFACT/T1611.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1612: SAVECONFIG without options writes the default RESTORE.BAT" classname="SAVECONFIG_TEST">
 			<properties>
 				<property name="description" value="SAVECONFIG without options writes the default RESTORE.BAT"/>
-				<property name="artifact" value="ARTIFACT/T1612.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1613: SAVECONFIG /EXECFILE alone uses the default output filename" classname="SAVECONFIG_TEST">
 			<properties>
 				<property name="description" value="SAVECONFIG /EXECFILE alone uses the default output filename"/>
-				<property name="artifact" value="ARTIFACT/T1613.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1614: SAVECONFIG accepts OUTPUTFILE and EXECFILE in either order" classname="SAVECONFIG_TEST">
 			<properties>
 				<property name="description" value="SAVECONFIG accepts OUTPUTFILE and EXECFILE in either order"/>
-				<property name="artifact" value="ARTIFACT/T1614.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1615: SAVECONFIG rejects duplicate options" classname="SAVECONFIG_TEST">
 			<properties>
 				<property name="description" value="SAVECONFIG rejects duplicate options"/>
-				<property name="artifact" value="ARTIFACT/T1615.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1616: SAVECONFIG rejects unknown options" classname="SAVECONFIG_TEST">
 			<properties>
 				<property name="description" value="SAVECONFIG rejects unknown options"/>
-				<property name="artifact" value="ARTIFACT/T1616.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1617: SAVECONFIG /OUTPUTFILE alone keeps the default executable" classname="SAVECONFIG_TEST">
 			<properties>
 				<property name="description" value="SAVECONFIG /OUTPUTFILE alone keeps the default executable"/>
-				<property name="artifact" value="ARTIFACT/T1617.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1620: global /VERBOSE position is not significant for SAVECONFIG" classname="SAVECONFIG_TEST">
 			<properties>
 				<property name="description" value="global /VERBOSE position is not significant for SAVECONFIG"/>
-				<property name="artifact" value="ARTIFACT/T1620.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1622: verb namespaces do not leak across CONFIGURE and SAVECONFIG" classname="SAVECONFIG_TEST">
 			<properties>
 				<property name="description" value="verb namespaces do not leak across CONFIGURE and SAVECONFIG"/>
-				<property name="artifact" value="ARTIFACT/T1622.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1623: SAVECONFIG normalizes a 16K Boot ROM at C0000 (selector alias)" classname="SAVECONFIG_TEST">
 			<properties>
 				<property name="description" value="SAVECONFIG normalizes a 16K Boot ROM at C0000 (selector alias)"/>
-				<property name="artifact" value="ARTIFACT/T1623.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1624: SAVECONFIG normalizes a 32K Boot ROM at C0000 (selector alias)" classname="SAVECONFIG_TEST">
 			<properties>
 				<property name="description" value="SAVECONFIG normalizes a 32K Boot ROM at C0000 (selector alias)"/>
-				<property name="artifact" value="ARTIFACT/T1624.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1625: SAVECONFIG still exports an unaliased 8K Boot ROM at C2000" classname="SAVECONFIG_TEST">
 			<properties>
 				<property name="description" value="SAVECONFIG still exports an unaliased 8K Boot ROM at C2000"/>
-				<property name="artifact" value="ARTIFACT/T1625.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1626: duplicate global /VERBOSE is rejected before SAVECONFIG output" classname="SAVECONFIG_TEST">
 			<properties>
 				<property name="description" value="duplicate global /VERBOSE is rejected before SAVECONFIG output"/>
-				<property name="artifact" value="ARTIFACT/T1626.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1627: SAVECONFIG duplicate IOBASE exports each adapter independently" classname="SAVECONFIG_TEST">
 			<properties>
 				<property name="description" value="SAVECONFIG duplicate IOBASE exports each adapter independently"/>
-				<property name="artifact" value="ARTIFACT/T1627.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 	</testsuite>
-	<testsuite name="VERIFICATION_CONTROL_FLOW: verify transaction chain behaviour" tests="7" errors="0" failures="0" skipped="0" time="0">
+	<testsuite name="VERIFICATION_CONTROL_FLOW: verify transaction chain behaviour" tests="7" errors="0" failures="0" skipped="7" time="0">
 		<properties>
 			<property name="header_id" value="t17xx"/>
 			<property name="description" value="verify transaction chain behaviour"/>
@@ -944,47 +945,47 @@
 		<testcase name="t1701: INT+PNP verification chain without /VERBOSE" classname="VERIFICATION_CONTROL_FLOW">
 			<properties>
 				<property name="description" value="INT+PNP verification chain without /VERBOSE"/>
-				<property name="artifact" value="ARTIFACT/T1701.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1704: unchanged INT+PNP verification chain with /VERBOSE" classname="VERIFICATION_CONTROL_FLOW">
 			<properties>
 				<property name="description" value="unchanged INT+PNP verification chain with /VERBOSE"/>
-				<property name="artifact" value="ARTIFACT/T1704.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1706: PNP+MODEM verification chain with /VERBOSE" classname="VERIFICATION_CONTROL_FLOW">
 			<properties>
 				<property name="description" value="PNP+MODEM verification chain with /VERBOSE"/>
-				<property name="artifact" value="ARTIFACT/T1706.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1708: FULLDUPLEX+OPTIMIZE verification chain with /VERBOSE" classname="VERIFICATION_CONTROL_FLOW">
 			<properties>
 				<property name="description" value="FULLDUPLEX+OPTIMIZE verification chain with /VERBOSE"/>
-				<property name="artifact" value="ARTIFACT/T1708.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1710: manually split full configuration verification sequence with /VERBOSE" classname="VERIFICATION_CONTROL_FLOW">
 			<properties>
 				<property name="description" value="manually split full configuration verification sequence with /VERBOSE"/>
-				<property name="artifact" value="ARTIFACT/T1710.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1713: /TR:AUI verification chain with /VERBOSE on 3C509B-COMBO" classname="VERIFICATION_CONTROL_FLOW">
 			<properties>
 				<property name="description" value="/TR:AUI verification chain with /VERBOSE on 3C509B-COMBO"/>
-				<property name="artifact" value="ARTIFACT/T1713.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1714: unchanged /TR with /VERBOSE on 3C509B-TP" classname="VERIFICATION_CONTROL_FLOW">
 			<properties>
 				<property name="description" value="unchanged /TR with /VERBOSE on 3C509B-TP"/>
-				<property name="artifact" value="ARTIFACT/T1714.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 	</testsuite>
-	<testsuite name="3C509_REV1: Verify 3C509 (ASIC revision 1) generation gates" tests="11" errors="0" failures="0" skipped="0" time="0">
+	<testsuite name="3C509_REV1: Verify 3C509 (ASIC revision 1) generation gates" tests="11" errors="0" failures="0" skipped="11" time="0">
 		<properties>
 			<property name="header_id" value="t18xx"/>
 			<property name="description" value="Verify 3C509 (ASIC revision 1) generation gates"/>
@@ -992,71 +993,71 @@
 		<testcase name="t1801: LIST on 3C509-TP (ASIC revision 1): model, capability, and AUTO-bit ignore" classname="3C509_REV1">
 			<properties>
 				<property name="description" value="LIST on 3C509-TP (ASIC revision 1): model, capability, and AUTO-bit ignore"/>
-				<property name="artifact" value="ARTIFACT/T1801.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1802: /PNP rejection on 3C509-TP (ASIC revision 1)" classname="3C509_REV1">
 			<properties>
 				<property name="description" value="/PNP rejection on 3C509-TP (ASIC revision 1)"/>
-				<property name="artifact" value="ARTIFACT/T1802.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1803: /FULLDUPLEX rejection on 3C509-TP (ASIC revision 1)" classname="3C509_REV1">
 			<properties>
 				<property name="description" value="/FULLDUPLEX rejection on 3C509-TP (ASIC revision 1)"/>
-				<property name="artifact" value="ARTIFACT/T1803.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1804: /TR:AUTO rejection on 3C509-TP (ASIC revision 1)" classname="3C509_REV1">
 			<properties>
 				<property name="description" value="/TR:AUTO rejection on 3C509-TP (ASIC revision 1)"/>
-				<property name="artifact" value="ARTIFACT/T1804.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1805: 3C509 8K Boot ROM configure succeeds" classname="3C509_REV1">
 			<properties>
 				<property name="description" value="3C509 8K Boot ROM configure succeeds"/>
-				<property name="artifact" value="ARTIFACT/T1805.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1806: combined valid + reject options perform no partial write" classname="3C509_REV1">
 			<properties>
 				<property name="description" value="combined valid + reject options perform no partial write"/>
-				<property name="artifact" value="ARTIFACT/T1806.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1807: common CONFIGURE properties on 3C509-TP (ASIC revision 1)" classname="3C509_REV1">
 			<properties>
 				<property name="description" value="common CONFIGURE properties on 3C509-TP (ASIC revision 1)"/>
-				<property name="artifact" value="ARTIFACT/T1807.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1808: SAVECONFIG restores original 3C509 Boot ROM state" classname="3C509_REV1">
 			<properties>
 				<property name="description" value="SAVECONFIG restores original 3C509 Boot ROM state"/>
-				<property name="artifact" value="ARTIFACT/T1808.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1809: 3C509 linear 32K Boot ROM configure succeeds" classname="3C509_REV1">
 			<properties>
 				<property name="description" value="3C509 linear 32K Boot ROM configure succeeds"/>
-				<property name="artifact" value="ARTIFACT/T1809.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1810: 3C509 rejects 16K-only aligned 32K base" classname="3C509_REV1">
 			<properties>
 				<property name="description" value="3C509 rejects 16K-only aligned 32K base"/>
-				<property name="artifact" value="ARTIFACT/T1810.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t1811: 3C509 16K Boot ROM configure succeeds" classname="3C509_REV1">
 			<properties>
 				<property name="description" value="3C509 16K Boot ROM configure succeeds"/>
-				<property name="artifact" value="ARTIFACT/T1811.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 	</testsuite>
-	<testsuite name="PIC_GATE: Verify IRQ gate behaviour on a single PIC system" tests="3" errors="0" failures="0" skipped="0" time="0">
+	<testsuite name="PIC_GATE: Verify IRQ gate behaviour on a single PIC system" tests="3" errors="0" failures="0" skipped="3" time="0">
 		<properties>
 			<property name="header_id" value="t91xx"/>
 			<property name="description" value="Verify IRQ gate behaviour on a single PIC system"/>
@@ -1064,23 +1065,23 @@
 		<testcase name="t9101: single PIC permits low IRQ without warning" classname="PIC_GATE">
 			<properties>
 				<property name="description" value="single PIC permits low IRQ without warning"/>
-				<property name="artifact" value="ARTIFACT/T9101.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t9102: single PIC warns but permits high IRQ" classname="PIC_GATE">
 			<properties>
 				<property name="description" value="single PIC warns but permits high IRQ"/>
-				<property name="artifact" value="ARTIFACT/T9102.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t9103: LIST reports a single PIC" classname="PIC_GATE">
 			<properties>
 				<property name="description" value="LIST reports a single PIC"/>
-				<property name="artifact" value="ARTIFACT/T9103.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 	</testsuite>
-	<testsuite name="PNP_BIOS_GATE: Verify present PnP BIOS behaviour" tests="4" errors="0" failures="0" skipped="0" time="0">
+	<testsuite name="PNP_BIOS_GATE: Verify present PnP BIOS behaviour" tests="4" errors="0" failures="0" skipped="4" time="0">
 		<properties>
 			<property name="header_id" value="t92xx"/>
 			<property name="description" value="Verify present PnP BIOS behaviour"/>
@@ -1088,29 +1089,29 @@
 		<testcase name="t9201: /PNP:ENABLED succeeds with a PnP BIOS present" classname="PNP_BIOS_GATE">
 			<properties>
 				<property name="description" value="/PNP:ENABLED succeeds with a PnP BIOS present"/>
-				<property name="artifact" value="ARTIFACT/T9201.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t9202: LIST reports a detected PnP BIOS" classname="PNP_BIOS_GATE">
 			<properties>
 				<property name="description" value="LIST reports a detected PnP BIOS"/>
-				<property name="artifact" value="ARTIFACT/T9202.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t9203: enabled Boot ROM becomes PnP-managed with a PnP BIOS" classname="PNP_BIOS_GATE">
 			<properties>
 				<property name="description" value="enabled Boot ROM becomes PnP-managed with a PnP BIOS"/>
-				<property name="artifact" value="ARTIFACT/T9203.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="t9204: Boot ROM preflight reports an occupied range" classname="PNP_BIOS_GATE">
 			<properties>
 				<property name="description" value="Boot ROM preflight reports an occupied range"/>
-				<property name="artifact" value="ARTIFACT/T9204.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 	</testsuite>
-	<testsuite name="SAVECONFIG_ASSERTIONS: DOS PSP Command Line Length Safety" tests="1" errors="0" failures="0" skipped="0" time="0">
+	<testsuite name="SAVECONFIG_ASSERTIONS: DOS PSP Command Line Length Safety" tests="1" errors="0" failures="0" skipped="1" time="0">
 		<properties>
 			<property name="header_id" value="SC00xx"/>
 			<property name="description" value="DOS PSP Command Line Length Safety"/>
@@ -1119,29 +1120,30 @@
 			<properties>
 				<property name="description" value="Max 128 byte line length for DOS PSP not exceeded"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 	</testsuite>
-	<testsuite name="HARDWARE_LIMIT" tests="3" errors="0" failures="0" skipped="0" time="0">
+	<testsuite name="HARDWARE_LIMIT" tests="3" errors="0" failures="0" skipped="3" time="0">
 		<properties>
 			<property name="header_id" value="HWL00xx"/>
 		</properties>
 		<testcase name="hwl64: 8086/8088 with 64 KB memory limit" classname="HARDWARE_LIMIT">
 			<properties>
 				<property name="description" value="8086/8088 with 64 KB memory limit"/>
-				<property name="artifact" value="ARTIFACT/HWL64.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="hwl128: 8086/8088 with 128 KB memory limit" classname="HARDWARE_LIMIT">
 			<properties>
 				<property name="description" value="8086/8088 with 128 KB memory limit"/>
-				<property name="artifact" value="ARTIFACT/HWL128.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 		<testcase name="hwl256: 8086/8088 with 256 KB memory limit" classname="HARDWARE_LIMIT">
 			<properties>
 				<property name="description" value="8086/8088 with 256 KB memory limit"/>
-				<property name="artifact" value="ARTIFACT/HWL256.LOG"/>
 			</properties>
+			<skipped message="Not executed because t0903 failed"/>
 		</testcase>
 	</testsuite>
 </testsuites>
