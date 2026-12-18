@@ -9,9 +9,10 @@ set -u
 # binaries produces bogus results. Both scripts therefore serialize on one
 # common lock file. This implementation must stay identical in both scripts.
 # ---------------------------------------------------------------------------
-LOCK_FILE="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )/.3CCFG.LOCK"
+LOCK_FILE="/tmp/.3CCFG.LOCK"
 LOCK_NOTIFY_INTERVAL=15
 LOCK_HELD=0
+TESTREPORT="harness/testreport.py"
 
 release_lock() {
     if (( LOCK_HELD == 1 )); then
@@ -56,7 +57,7 @@ acquire_lock
 LOGDIR="LOGS/BUILD"
 BUILD_LOG="${LOGDIR}/BUILD.LOG"
 ARTIFACT_DIR="${LOGDIR}/ARTIFACT"
-BUILD_MK="MAKEFILE"
+BUILD_MK="harness/build/MAKEFILE"
 UV=$(command -v uv 2>/dev/null)
 
 DOSBOX_BIN=${DOSBOX_BIN:-/Applications/DOSBox-X.app/Contents/MacOS/dosbox-x}
@@ -72,14 +73,14 @@ tail -f ${BUILD_LOG} &
 TAIL_PID=$!
 
 echo Dispatching Build to DOSBox-X ...
-"${DOSBOX_BIN}" -conf "$( pwd )/autoexec-build" > /dev/null 2>&1
+"${DOSBOX_BIN}" -defaultdir "$(pwd)" -conf "$(pwd)/harness/build/autoexec-build" > /dev/null 2>&1
 
 # render junit xml file if uv is available
 #
 if [ -n "$UV" ]; then
     echo "Rendering test results as JUnit XML ..." >> "${BUILD_LOG}"
 
-    uv run testreport.py -f ${BUILD_LOG} -m ${BUILD_MK} -verbose >> "${BUILD_LOG}"
+    uv run "$TESTREPORT" -f ${BUILD_LOG} -m ${BUILD_MK} -verbose >> "${BUILD_LOG}"
 else
 cat <<EOF | tee >> "${BUILD_LOG}"
 NOTICE: uv is not currently installed, JUnit rendering not available.
@@ -126,8 +127,8 @@ Overall result            : $( (( BUILD_FAIL + BUILDS_FAILED + WARNINGS + ERRORS
 
 File Sizes
 ==========
-$(ls -l BIN/3CCFGCLI.EXE BIN/3CHWMOCK.EXE BIN/3CSEED.EXE BIN/PKLITE/3CCFGCLI.EXE | awk '{ printf "%-30s %10s Bytes\n", $9, $5 }')
-
+$(ls -l OUT/BIN/3CCFGCLI.EXE OUT/BIN/3CHWMOCK.EXE OUT/BIN/3CSEED.EXE | awk '{ printf "%-30s %10s Bytes\n", $9, $5 }')
+$([ -f OUT/BIN/PKLITE/3CCFGCLI.EXE ] && ls -l OUT/BIN/PKLITE/3CCFGCLI.EXE | awk '{ printf "%-30s %10s Bytes\n", $9, $5 }')
 EOF
 
 exit $(( BUILD_FAIL + BUILDS_FAILED + WARNINGS + ERRORS > 0 ))

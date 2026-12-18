@@ -1,6 +1,7 @@
 # 3CCFGCLI
 
-[![JUnit Tests](https://github.com/gpdm/TPC-3CCFGCLI/actions/workflows/junit-report.yml/badge.svg)](https://github.com/gpdm/TPC-3CCFGCLI/actions/workflows/junit-report.yml)
+[![Build and Test](https://github.com/gpdm/TPC-3CCFGCLI/actions/workflows/build.yml/badge.svg)](https://github.com/gpdm/TPC-3CCFGCLI/actions/workflows/build.yml)
+[![Hardware Compliance Tests](https://github.com/gpdm/TPC-3CCFGCLI/actions/workflows/junit-report.yml/badge.svg)](https://github.com/gpdm/TPC-3CCFGCLI/actions/workflows/junit-report.yml)
 
 ```text
 +-----------------------------------------------------------------------------------+
@@ -50,7 +51,7 @@ and other unnecessary functionality.
 
 The implementation history, reverse engineering approach, design decisions,
 and validation methodology behind `3CCFGCLI` are documented separately in
-[DEVELOPMENT.md](DEVELOPMENT.md).
+[docs/](docs/DEVELOPMENT.md).
 
 ## Implementation status
 
@@ -203,7 +204,7 @@ omitted:
 * `/SYNCREADY` configuration verb
 * `/CONFIGPORT` configuration verb
 
-For more details, see [DESIGN DECISIONS](Architecture/DESIGN_DECISIONS.md).
+For more details, see [DESIGN DECISIONS](docs/Architecture/DESIGN_DECISIONS.md).
 
 ### New /VERBOSE global CLI option
 
@@ -355,7 +356,7 @@ For a detailed internal architecture reference, including the hardware
 backend contract, discovery, state model, CONFIGURE transactions, EEPROM
 layout, capability model, the mock hardware model, low level conventions,
 testing architecture, and the standing architectural invariants, see
-[Architecture/ARCHITECTURE.md](Architecture/ARCHITECTURE.md).
+[docs/Architecture/ARCHITECTURE.md](docs/Architecture/ARCHITECTURE.md).
 
 CLI behavior is kept separate from hardware access. Real hardware access and
 the equivalent mock interface are exposed through common interfaces, allowing
@@ -369,22 +370,22 @@ mock state file format is v4.
 
 | File                         | Explanation                                                                                   |
 | ---------------------------- | --------------------------------------------------------------------------------------------- |
-| [3CCFGCLI.ASM](3CCFGCLI.ASM) | Reduced scope CLI reimplementation.                                                           |
-| [3CHWIF.ASM](3CHWIF.ASM)     | Real hardware interface.                                                                      |
-| [3CMOCKIF.ASM](3CMOCKIF.ASM) | Persistent mock backend for development and tests.                                            |
-| [3CSHIF.ASM](3CSHIF.ASM)       | Backend-independent NIC algorithms.                                                       |
-| [3CSEED.ASM](3CSEED.ASM)     | Mock state seeder used to create deterministic test fixtures.                                 |
-| [TEST.MK](TEST.MK)           | Smoke test suite orchestration.                                                               |
-| [TESTHWL.BAT](TESTHWL.BAT)   | Test run on an emulated IBM PC compatible constrained system with 64, 128, and 256 KB of RAM. |
-| [HWCTEST.BAT](HWCTEST.BAT), [HWCREAD.MK](HWCREAD.MK), [HWCWRITE.MK](HWCWRITE.MK), [HWCLIB.MK](HWCLIB.MK) | Real hardware Compliance suite; see [HWCTEST.md](HWCTEST.md). |
+| [SRC/3CCFGCLI.ASM](SRC/3CCFGCLI.ASM) | Reduced scope CLI reimplementation.                                                           |
+| [SRC/3CHWIF.ASM](SRC/3CHWIF.ASM)     | Real hardware interface.                                                                      |
+| [SRC/3CMOCKIF.ASM](SRC/3CMOCKIF.ASM) | Persistent mock backend for development and tests.                                            |
+| [SRC/3CSHIF.ASM](SRC/3CSHIF.ASM)       | Backend-independent NIC algorithms.                                                       |
+| [SRC/3CSEED.ASM](SRC/3CSEED.ASM)     | Mock state seeder used to create deterministic test fixtures.                                 |
+| [TEST.MK](harness/test/TEST.MK)           | Smoke test suite orchestration.                                                               |
+| [TESTHWL.BAT](harness/test/TESTHWL.BAT)   | Test run on an emulated IBM PC compatible constrained system with 64, 128, and 256 KB of RAM. |
+| [HWCTEST.BAT](harness/hwc/HWCTEST.BAT), [HWCREAD.MK](harness/hwc/HWCREAD.MK), [HWCWRITE.MK](harness/hwc/HWCWRITE.MK), [HWCLIB.MK](harness/hwc/HWCLIB.MK) | Real hardware Compliance suite; see [HWCTEST.md](harness/hwc/HWCTEST.md). |
 
 ## Build
 
 Builds are driven through DOSBox-X so the original Borland TASM toolchain can
 run in a DOS environment.
 
-This utility was developed on macOS, so that is the currently expected host
-environment.
+This utility was developed on macOS. The automated GitHub builds and tests
+run on Ubuntu with DOSBox-X.
 
 If your host setup differs, set `DOSBOX_BIN` to your DOSBox-X executable path
 when running [build.sh](build.sh), [test.sh](test.sh), or
@@ -404,38 +405,39 @@ DOSBOX_BIN=/custom/path/dosbox-x ./test.sh
   `/Applications/DOSBox-X.app/Contents/MacOS/dosbox-x` and can be overridden
   by setting `DOSBOX_BIN`.
 
-* The repository contains a local `./TASM` placeholder directory.
+* The repository contains a local `./DOSUTILS/TASM5` placeholder directory.
 
 * TASM, TLINK, and MAKE are not bundled with this repository. Install them
   separately. The project was built around `TASM 5.0`, that's what I recommened.
 
-* DOSBox-X maps the current working directory as `C:`, so `./TASM` on the host
-  corresponds to `\TASM` inside DOSBox-X.
+* DOSBox-X maps the current working directory as `C:`, so `./DOSUTILS/TASM5` on the host
+  corresponds to `\DOSUTILS\TASM5` inside DOSBox-X.
 
 * For interactive installation, run [interactive.sh](interactive.sh), which
   starts DOSBox-X with `C:` mapped to the current working directory. This
   allows the Borland TASM installer to be run directly from floppy disk
-  images and install to `C:\TASM`.
+  images and install to `C:\DOSUTILS\TASM5`.
 
 * Alternatively, copy `TASM.EXE`, `TLINK.EXE`, `MAKE.EXE`, `32RTM.EXE`, and
-  `DPMI32VM.OVL` into `./TASM/BIN`.
+  `DPMI32VM.OVL` into `./DOSUTILS/TASM5/BIN`.
 
-* The repository contains a local `./PKLITE` placeholder directory.
+* The repository contains a local `./DOSUTILS/PKLITE` placeholder directory.
 
 * PKLITE is not bundled with this repository. Install it separately.
 
-* Simply drop PKLITE binaries into `./PKLITE` (`C:\PKLITE` inside DOSBox-X)
+* Simply drop PKLITE binaries into `./DOSUTILS/PKLITE` (`C:\DOSUTILS\PKLITE` inside DOSBox-X)
 
-* BUILD's MAKEFILE will automatically check for `C:\PKLITE\PKLITE.EXE` and
+* BUILD's MAKEFILE will automatically check for `C:\DOSUTILS\PKLITE\PKLITE.EXE` and
   create compress the main `3CCFGCLI.EXE` binary.
 
-* `Python 3` and `uv` for JUnit test report converter `testreport.py` 
+* `Python 3` and `uv` for the JUnit test report converter [testreport.py](harness/testreport.py).
+  uv manages its Python environment in `harness/`.
 
 * `Borland MAKE 3.0` (i.e. from `TASM 2.0`) needed for Hardware Compliance Checks (HWC).
-  Must be available in `./TASM2/`
+  Must be available in `./DOSUTILS/TASM2/`
 
 * [STUFFIT](http://ftp.oldskool.org/pub/simtelnet/msdos/keyboard/stuff310.zip) for HWCs.
-  Must be available in `./STUFFIT`.
+  Must be available in `./DOSUTILS/STUFFIT`.
 
   Mind: This is *NOT* Stuff-It Expander for the Mac, despite the same name!
  
@@ -445,29 +447,44 @@ DOSBOX_BIN=/custom/path/dosbox-x ./test.sh
 1. Run `./build.sh`.
 
 2. [build.sh](build.sh) starts DOSBox-X with
-   [autoexec-build](autoexec-build).
+   [autoexec-build](harness/build/autoexec-build).
 
-3. [autoexec-build](autoexec-build) mounts `C:` from the current working
+3. [autoexec-build](harness/build/autoexec-build) mounts `C:` from the current working
    directory, then runs `BUILD.BAT`.
 
-4. [BUILD.BAT](BUILD.BAT) deletes the old `BUILD.LOG`, runs:
+4. `build.sh` clears the old `LOGS/BUILD/BUILD.LOG`.
+   [BUILD.BAT](harness/build/BUILD.BAT) invokes:
 
 ```text
-\TASM\BIN\MAKE ALL >> BUILD.LOG
+MAKE -f \HARNESS\BUILD\MAKEFILE ALL
 ```
 
-then exits DOSBox-X.
+After `BUILD.BAT` finishes, the DOSBox-X configuration exits DOSBox-X.
 
-5. [MAKEFILE](MAKEFILE) builds:
+5. [MAKEFILE](harness/build/MAKEFILE) builds:
 
-   * `BIN\3CCFGCLI.EXE`, using `/dREALHW`
-   * `BIN\3CHWMOCK.EXE`, using `/dMOCKHW`
-   * `BIN\3CSEED.EXE`
+   * `OUT\BIN\3CCFGCLI.EXE`, using `/dREALHW`
+   * `OUT\BIN\3CHWMOCK.EXE`, using `/dMOCKHW`
+   * `OUT\BIN\3CSEED.EXE`
 
 
-6. If PKLITE is available, `BIN\3CCFGCLI.EXE` will automatically be compressed to `BIN\PKLITE\3CCFGCLI.EXE`
+6. If PKLITE is available, `OUT\BIN\3CCFGCLI.EXE` will automatically be compressed to `OUT\BIN\PKLITE\3CCFGCLI.EXE`
 
-7. `build.sh` prints `BUILD.LOG` and a build summary after DOSBox-X exits.
+7. `build.sh` prints the build log and a build summary. Logs and JUnit reports
+   are written to `LOGS/BUILD/`, with individual build artifacts in
+   `LOGS/BUILD/ARTIFACT/`.
+
+### GitHub Actions
+
+Relevant source and build/test harness changes trigger the build workflow,
+which runs the regression suite after a successful build. Logs and JUnit
+reports are uploaded as workflow artifacts rather than committed to Git.
+Hardware Compliance Test reports in `LOGS/HWC/` remain separate.
+
+Pushing a version tag matching `v*` calls the same build and test chain.
+If both succeed, the release workflow creates a draft GitHub release
+with a ZIP containing `3CCFGCLI.EXE`, [README.TXT](SRC/README.TXT), and
+the optional compressed executable in `PKLITE/`.
 
 ### Interactive DOSBox-X session
 
@@ -478,25 +495,25 @@ For manual or incremental build and test work, run:
 ```
 
 This starts DOSBox-X with
-[autoexec-interactive](autoexec-interactive), mounts the repository root as
+[autoexec-interactive](harness/autoexec-interactive), mounts the repository root as
 `C:`, and leaves you at a DOS prompt instead of running an automatic build or
 test command.
 
 From there you can invoke the Borland and TASM tools directly, for example:
 
 ```text
-\TASM\BIN\MAKE -f MAKEFILE all
-\TASM\BIN\MAKE -f TEST.MK smoke
-\TASM\BIN\MAKE -f TEST.MK IRQ_CHANGE
+MAKE -f \HARNESS\BUILD\MAKEFILE ALL
+MAKE -f \HARNESS\TEST\TEST.MK SMOKE
+MAKE -f \HARNESS\TEST\TEST.MK IRQ_CHANGE
 ```
 
 Or use the included batch files, which are also used for build and test
 automation:
 
 ```text
-\BUILD.BAT
-\TEST.BAT
-\TEST.BAT IRQ_CHANGE
+BUILD
+TEST
+TEST IRQ_CHANGE
 ```
 
 This is useful when iterating on one area and avoiding a complete host side
@@ -508,13 +525,15 @@ Tests use the same DOSBox-X environment.
 
 The normal test run consists of:
 
-* the regular smoke suite in [TEST.MK](TEST.MK)
+* the regular smoke suite in [TEST.MK](harness/test/TEST.MK)
 * `SAVECONFIG` line length validation
 * memory constrained execution with 64, 128, and 256 KB of RAM
+* single PIC regression checks
+* PnP BIOS regression checks
 
 ### Seeder usage in tests
 
-[3CSEED.ASM](3CSEED.ASM) exists mainly to support deterministic testing. It
+[3CSEED.ASM](SRC/3CSEED.ASM) exists mainly to support deterministic testing. It
 prepares mock NIC state in `3C509B.MCK` so tests can begin from known card
 profiles, capability overrides, configuration values, and cleanup states.
 
@@ -563,54 +582,57 @@ the fixture is not a complete or representative 3C509B EEPROM image. Revision
 1. Run `./test.sh`.
 
 2. [test.sh](test.sh) starts DOSBox-X with
-   [autoexec-test](autoexec-test). The smoke suite intentionally uses an
+   [autoexec-test](harness/test/autoexec-test). The smoke suite intentionally uses an
    absent PnP BIOS to retain its conventional ISA Boot ROM assertions.
    A separate `PNP_BIOS_GATE` stage re-dispatches the same template with an
    ISA PnP BIOS present, providing complementary coverage for host dependent
    PnP behaviour, including the PnP-managed Boot ROM representation.
 
-3. [autoexec-test](autoexec-test) mounts `C:` from the current working
-   directory, then runs `TEST`.
+3. [autoexec-test](harness/test/autoexec-test) mounts the repository root as `C:`
+   and `harness/test/asserters/` as `D:`, then runs `TEST`.
 
-4. [TEST.BAT](TEST.BAT) invokes:
+4. [TEST.BAT](harness/test/TEST.BAT) invokes:
 
 ```text
-\TASM\BIN\MAKE -f TEST.MK smoke
+MAKE -f \HARNESS\TEST\TEST.MK SMOKE
 ```
 
-5. [TEST.MK](TEST.MK) runs the smoke groups, writing:
+5. [TEST.MK](harness/test/TEST.MK) runs the smoke groups, writing:
 
-   * summary log, `TEST.LOG`
-   * individual test logs, `ARTIFACT/T0xx.LOG`
+   * summary log, `LOGS/TEST/TEST.LOG`
+   * individual test logs, `LOGS/TEST/ARTIFACT/TNNNN.LOG`
 
 6. [test.sh](test.sh) validates the generated `RESTORE.BAT` files and ensures
    that individual batch commands do not exceed the practical 128 byte DOS
    command line limit.
 
 7. [test.sh](test.sh) then performs hardware limit checks using
-   [autoexec-testhwl.template](autoexec-testhwl.template), generating:
+   [autoexec-testhwl.template](harness/test/autoexec-testhwl.template), generating:
 
-   * `ARTIFACT/HWL64.LOG`
-   * `ARTIFACT/HWL128.LOG`
-   * `ARTIFACT/HWL256.LOG`
+   * `LOGS/TEST/ARTIFACT/HWL64.LOG`
+   * `LOGS/TEST/ARTIFACT/HWL128.LOG`
+   * `LOGS/TEST/ARTIFACT/HWL256.LOG`
 
    Progress and result information is also appended to `TEST.LOG`.
 
-The smoke suite exercises `BIN\3CHWMOCK.EXE` by default because there is
+8. The PIC and PnP BIOS regression stages run next. `test.sh` then renders
+   `LOGS/TEST/TEST.JUNIT.XML` when uv is available and prints the test summary.
+
+The smoke suite exercises `OUT\BIN\3CHWMOCK.EXE` by default because there is
 currently no suitable emulation of a 3Com EtherLink III in DOSBox-X, 86Box,
 or PCem.
 
 
 ### Running selected test targets
 
-[TEST.BAT](TEST.BAT) defaults to the `smoke` target:
+[TEST.BAT](harness/test/TEST.BAT) defaults to the `smoke` target:
 
 ```text
 TEST
 ```
 
 It also accepts one optional argument and forwards it as the
-[TEST.MK](TEST.MK) target:
+[TEST.MK](harness/test/TEST.MK) target:
 
 ```text
 TEST IRQ_CHANGE
@@ -618,7 +640,7 @@ TEST SAVECONFIG_TEST
 TEST t0203
 ```
 
-This allows direct execution of any target defined in [TEST.MK](TEST.MK),
+This allows direct execution of any target defined in [TEST.MK](harness/test/TEST.MK),
 including symbolic test groups such as `LISTING`, `IRQ_CHANGE`,
 `SAVECONFIG_TEST`, or individual test cases such as `t0101`.
 
@@ -630,7 +652,7 @@ development work.
 
 ### Running tests against real hardware
 
-A minimal Hardware Compliance Checks test suite is provided, see [HWCTEST.md](HWCTEST.md)
+A minimal Hardware Compliance Checks test suite is provided, see [HWCTEST.md](harness/hwc/HWCTEST.md)
 
 ## AI Development Transparency
 
@@ -647,7 +669,7 @@ the control of the maintainer. AI generated suggestions are treated as
 engineering and review aids, not as substitutes for verification.
 
 More details about the development and validation process are available in
-[DEVELOPMENT.md](DEVELOPMENT.md).
+[docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
 ## References
 
@@ -655,4 +677,4 @@ More details about the development and validation process are available in
 * Wikipedia, [3Com EtherLink III](https://en.wikipedia.org/wiki/3Com_3c509)
 * [3Com EtherLink III User's Guide](https://archive.org/details/09-1310-000)
 * [3Com EtherLink III technical reference](https://www.janwagemakers.be/PIC18F452_3COM_3C509B_Ethernet/3c5x9b.pdf)
-* [Original 3Com 3C509 configuration utilities](3C5X9CFG)
+* [Original 3Com 3C509 configuration utilities](docs/3C5X9CFG)

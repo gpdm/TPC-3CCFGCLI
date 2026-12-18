@@ -41,7 +41,7 @@ Examples:
 Modes:
 
   image
-      Creates four FAT12 floppy images in ./BIN:
+      Creates four FAT12 floppy images in ./OUT/:
 
         HWCTEST_1440K.IMG
         HWCTEST_720K.IMG
@@ -99,23 +99,31 @@ done
 # Locate TASM 2.0 MAKE
 ###############################################################################
 
-if [ ! -f "./TASM2/MAKE.EXE" ]; then
-    die "TASM 2.0 with MAKE.EXE was not found. Install it first to ./TASM2"
+if [ ! -f "./DOSUTILS/TASM2/MAKE.EXE" ]; then
+    die "TASM 2.0 with MAKE.EXE was not found. Install it first to ./DOSUTILS/TASM2"
 fi
 
 ###############################################################################
 # Locate STUFFIT MAKE
 ###############################################################################
 
-if [ ! -f "./STUFFIT/STUFFIT.COM" ]; then
-    die "STUFFIT MAKE was not found. Install it first to ./STUFFIT"
+if [ ! -f "./DOSUTILS/STUFFIT/STUFFIT.COM" ]; then
+    die "STUFFIT MAKE was not found. Install it first to ./DOSUTILS/STUFFIT"
+fi
+
+###############################################################################
+# Locate CHKMEM
+###############################################################################
+
+if [ ! -f "./DOSUTILS/UTILS/CHKMEM.COM" ]; then
+    die "CHKMEM was not found. Install it first to ./DOSUTILS/UTILS"
 fi
 
 ###############################################################################
 # Locate 3CCFGCLI.EXE
 ###############################################################################
 
-if [ ! -f "./BIN/3CCFGCLI.EXE" ]; then
+if [ ! -f "./OUT/BIN/3CCFGCLI.EXE" ]; then
     die "3CCFGCLI.EXE was not found. Run ./build.sh first."
 fi
 
@@ -144,15 +152,15 @@ copy_payload()
     echo "Copying HWC test files to: $media"
 
     sudo mcopy -v -s -o -i "$media" \
-	"3C5X9CFG/3.2/3C5X9CFG.EXE" \
-        "TASM2/MAKE.EXE" \
-        "STUFFIT/STUFFIT.COM" \
-        "BIN/PKLITE/3CCFGCLI.EXE" \
-        "UTILS/CHKMEM.COM" \
-        "HWCREAD.MK" \
-        "HWCTEST.BAT" \
-        "HWCWRITE.MK" \
-        "HWCLIB.MK" \
+	    "docs/3C5X9CFG/3.2/3C5X9CFG.EXE" \
+        "DOSUTILS/TASM2/MAKE.EXE" \
+        "DOSUTILS/STUFFIT/STUFFIT.COM" \
+        "OUT/BIN/3CCFGCLI.EXE" \
+        "DOSUTILS/UTILS/CHKMEM.COM" \
+        "harness/hwc/HWCREAD.MK" \
+        "harness/hwc/HWCTEST.BAT" \
+        "harness/hwc/HWCWRITE.MK" \
+        "harness/hwc/HWCLIB.MK" \
         ::
 }
 
@@ -305,31 +313,31 @@ create_image()
 
 if [[ "$TARGET" == "image" ]]
 then
-    mkdir -p "./BIN"
+    mkdir -p "./OUT"
 
     create_image \
-        "./BIN/HWCTEST_1440K.IMG" \
+        "./OUT/HWCTEST_1440K.IMG" \
         2880 \
         1440
-    gzip -k -f ./BIN/HWCTEST_1440K.IMG
+    gzip -k -f ./OUT/HWCTEST_1440K.IMG
 
     create_image \
-        "./BIN/HWCTEST_720K.IMG" \
+        "./OUT/HWCTEST_720K.IMG" \
         1440 \
         720
-    gzip -k -f ./BIN/HWCTEST_720K.IMG
+    gzip -k -f ./OUT/HWCTEST_720K.IMG
 
     create_image \
-        "./BIN/HWCTEST_1200K.IMG" \
+        "./OUT/HWCTEST_1200K.IMG" \
         2400 \
         1200
-    gzip -k -f ./BIN/HWCTEST_1200K.IMG
+    gzip -k -f ./OUT/HWCTEST_1200K.IMG
 
     create_image \
-        "./BIN/HWCTEST_360K.IMG" \
+        "./OUT/HWCTEST_360K.IMG" \
         720 \
         360
-    gzip -k -f ./BIN/HWCTEST_360K.IMG
+    gzip -k -f ./OUT/HWCTEST_360K.IMG
 
     echo
     echo "All HWC test images created successfully."

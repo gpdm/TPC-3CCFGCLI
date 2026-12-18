@@ -1,9 +1,20 @@
 name: Build 3CCFGCLI
 
 on:
-#  push:
-#    branches:
-#      - '**'
+  push:
+    branches:
+      - '**'
+    paths:
+      - 'SRC/**'
+      - 'harness/build/**'
+      - 'harness/test/**'
+      - 'harness/testreport.py'
+      - 'harness/pyproject.toml'
+      - 'build.sh'
+      - 'test.sh'
+      - '.gitattributes'
+      - '.github/workflows/build.yml'
+      - '.github/workflows/test.yml'
   workflow_dispatch:
   workflow_call:
     secrets:
@@ -12,11 +23,12 @@ on:
 
 permissions:
   contents: read
+  checks: write
 
 jobs:
   build:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
 
     steps:
       - name: Checkout 3CCFGCLI source
@@ -29,13 +41,14 @@ jobs:
         with:
           repository: gpdm/BuildTools
           token: ${{ secrets.BuildTools }}
-          path: tools
+          path: BuildTools
           persist-credentials: false
 
-      - name: Install DOSBox-X
+      - name: Install Dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y dosbox-x xvfb xauth python3-venv
+          sudo apt-get install -y xvfb xauth python3-venv upx-ucl
+          sudo snap install dosbox-x          
 
       - name: Install uv
         run: |
@@ -45,27 +58,48 @@ jobs:
 
       - name: Prepare build environment
         run: |
-          mkdir -p TASM/BIN PKLITE LOGS/BUILD
-          cp -a tools/TASM5/BIN/. TASM/BIN/
+          cp -a BuildTools/TASM5/BIN DOSUTILS/TASM5/
 
-          if [ -f tools/PKLITE/PKLITE.EXE ]; then
-            cp -a tools/PKLITE/. PKLITE/
+          if [ -f BuildTools/PKLITE/PKLITE.EXE ]; then
+            cp -a BuildTools/PKLITE/. DOSUTILS/PKLITE/
           fi
 
       - name: Build 3CCFGCLI
-        timeout-minutes: 10
         run: |
           export DOSBOX_BIN="$(command -v dosbox-x)"
           xvfb-run -a bash ./build.sh
 
       - name: Verify build output
         run: |
-          test -s BIN/3CCFGCLI.EXE
-          test -s BIN/3CHWMOCK.EXE
-          test -s BIN/3CSEED.EXE
-          if [ -f PKLITE/PKLITE.EXE ]; then
-            test -s BIN/PKLITE/3CCFGCLI.EXE
+          test -s OUT/BIN/3CCFGCLI.EXE
+          test -s OUT/BIN/3CHWMOCK.EXE
+          test -s OUT/BIN/3CSEED.EXE
+          if [ -f DOSUTILS/PKLITE/PKLITE.EXE ]; then
+            test -s OUT/BIN/PKLITE/3CCFGCLI.EXE
           fi
+          cp SRC/README.TXT OUT/BIN/README.TXT
+          # LICENSE not currently included yet
+          # cp LICENSE OUT/BIN/LICENSE.TXT
+
+      - name: Compress 3CCFGCLI with UPX
+        run: |
+          upx --8086 --best -o OUT/BIN/UPX/3CCFGCLI.EXE OUT/BIN/3CCFGCLI.EXE
+          upx -t OUT/BIN/UPX/3CCFGCLI.EXE
+
+      - name: Render build report
+        uses: dorny/test-reporter@v3
+        if: always()
+        with:
+          name: '3CCFGCLI Build Report'
+          path: 'LOGS/BUILD/BUILD.JUNIT.XML'
+          reporter: java-junit
+          report-title: '3CCFGCLI Build Report'
+          use-actions-summary: true
+          list-suites: all
+          list-tests: all
+          collapsed: never
+          fail-on-error: false
+          fail-on-empty: false          
 
       - name: Upload build logs
         if: always()
@@ -79,15 +113,19 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: 3CCFGCLI-BIN
+          # LICENSE not currently included yet
+          # OUT/BIN/LICENSE.TXT
           path: |
-            BIN/3CCFGCLI.EXE
-            BIN/3CHWMOCK.EXE
-            BIN/3CSEED.EXE
-            BIN/PKLITE/3CCFGCLI.EXE
+            OUT/BIN/README.TXT
+            OUT/BIN/3CCFGCLI.EXE
+            OUT/BIN/3CHWMOCK.EXE
+            OUT/BIN/3CSEED.EXE
+            OUT/BIN/PKLITE/3CCFGCLI.EXE
+            OUT/BIN/UPX/3CCFGCLI.EXE            
           if-no-files-found: error
 
-#  test:
-#    needs: build
-#    uses: ./.github/workflows/test.yml
-#    secrets:
-#      BuildTools: ${{ secrets.BuildTools }}
+  test:
+    needs: build
+    uses: ./.github/workflows/test.yml
+    secrets:
+      BuildTools: ${{ secrets.BuildTools }}

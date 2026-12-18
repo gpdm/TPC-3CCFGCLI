@@ -8,11 +8,12 @@ on:
 
 permissions:
   contents: read
+  checks: write
 
 jobs:
   test:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
 
     steps:
       - name: Checkout 3CCFGCLI source
@@ -28,11 +29,12 @@ jobs:
           path: tools
           persist-credentials: false
 
-      - name: Install DOSBox-X
+      - name: Install Dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y dosbox-x xvfb xauth python3-venv
-
+          sudo apt-get install -y xvfb xauth python3-venv
+          sudo snap install dosbox-x
+        
       - name: Install uv
         run: |
           python3 -m venv "$RUNNER_TEMP/uv"
@@ -41,27 +43,42 @@ jobs:
 
       - name: Prepare test environment
         run: |
-          mkdir -p TASM/BIN LOGS/TEST/ARTIFACT
-          cp -a tools/TASM5/BIN/. TASM/BIN/
+          mkdir -p DOSUTILS/TASM5/BIN LOGS/TEST/ARTIFACT
+          cp -a tools/TASM5/BIN/. DOSUTILS/TASM5/BIN/
 
       - name: Download built binaries
         uses: actions/download-artifact@v8
         with:
           name: 3CCFGCLI-BIN
-          path: BIN/
+          path: OUT/BIN/
 
       - name: Verify built binaries
         run: |
-          test -s BIN/3CCFGCLI.EXE
-          test -s BIN/3CHWMOCK.EXE
-          test -s BIN/3CSEED.EXE
+          test -s OUT/BIN/3CCFGCLI.EXE
+          test -s OUT/BIN/3CHWMOCK.EXE
+          test -s OUT/BIN/3CSEED.EXE
 
       - name: Test 3CCFGCLI
-        timeout-minutes: 25
+        timeout-minutes: 10
         run: |
           export DOSBOX_BIN="$(command -v dosbox-x)"
           xvfb-run -a bash ./test.sh
 
+      - name: Render regression test report
+        uses: dorny/test-reporter@v3
+        if: always()
+        with:
+          name: '3CCFGCLI Regression Tests'
+          path: 'LOGS/TEST/TEST.JUNIT.XML'
+          reporter: java-junit
+          report-title: '3CCFGCLI Regression Tests'
+          use-actions-summary: true
+          list-suites: all
+          list-tests: all
+          collapsed: never
+          fail-on-error: false
+          fail-on-empty: false
+          
       - name: Upload test logs
         if: always()
         uses: actions/upload-artifact@v7

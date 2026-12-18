@@ -1,0 +1,10 @@
+# Ignore everything in this directory
+/*
+
+# Except this .gitignore and the listed directories
+!.gitignore
+!TASM2
+!TASM5
+!PKLITE
+!STUFFIT
+!UTILS

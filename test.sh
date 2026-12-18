@@ -12,9 +12,10 @@ set -u
 # binaries produces bogus results. Both scripts therefore serialize on one
 # common lock file. This implementation must stay identical in both scripts.
 # ---------------------------------------------------------------------------
-LOCK_FILE="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )/.3CCFG.LOCK"
+LOCK_FILE="/tmp/.3CCFG.LOCK"
 LOCK_NOTIFY_INTERVAL=15
 LOCK_HELD=0
+TESTREPORT="harness/testreport.py"
 
 release_lock() {
     if (( LOCK_HELD == 1 )); then
@@ -59,7 +60,7 @@ acquire_lock
 DOSBOX_BIN=${DOSBOX_BIN:-/Applications/DOSBox-X.app/Contents/MacOS/dosbox-x}
 LOGDIR=${LOGDIR:-./LOGS/TEST}
 TEST_LOG="${LOGDIR}/TEST.LOG"
-TEST_MK="TEST.MK"
+TEST_MK="harness/test/TEST.MK"
 ARTIFACT_DIR="${LOGDIR}/ARTIFACT"
 SAVE_MAX_BATCH_LINE=128
 UV=$(command -v uv 2>/dev/null)
@@ -95,7 +96,7 @@ RUN_PNPBIOS=${RUN_PNPBIOS:-1}
 #
 test_smoke() {
   echo Dispatching smoke regression tests to DOSBox-X ...
-  "${DOSBOX_BIN}" -conf "$( pwd )/autoexec-test" > /dev/null 2>&1
+  "${DOSBOX_BIN}" -defaultdir "$(pwd)" -conf "$( pwd )/harness/test/autoexec-test" > /dev/null 2>&1
 
   grep -e "Smoke test: run completed" ${TEST_LOG} > /dev/null 2>&1 && return 0 || return 1
 }
@@ -133,7 +134,7 @@ test_saveconfig_line_lengths() {
 # It does no additional assertions than that.
 #
 test_hwlimits() {
-  local template="autoexec-testhwl.template"
+  local template="harness/test/autoexec-testhwl.template"
 
   echo "Running Hardware Limit test ..." >> "${TEST_LOG}"
 
@@ -149,7 +150,7 @@ test_hwlimits() {
     echo "Dispatching resource test with ${memkb} KB memory limit to DOSBox-X ..." >> "${TEST_LOG}"
     echo "[HWL${memkb}] 8086/8088 with ${memkb} KB memory limit" >> "${TEST_LOG}"
     sed "s:__MEMKB__:${memkb}:g" "${template}" > "${conf}"
-    "${DOSBOX_BIN}" -conf "${conf}" > /dev/null 2>&1
+    "${DOSBOX_BIN}" -defaultdir "$(pwd)" -conf "${conf}" > /dev/null 2>&1
     rm -f "$conf"
 
     grep -q "HWLIMIT PASS memsizekb=${memkb}" "$log" > /dev/null 2>&1
@@ -176,7 +177,7 @@ test_hwlimits() {
 test_pic() {
   local conf
   conf=$(mktemp "autoexec-test-pic.XXXXXX")
-  local template="autoexec-test"
+  local template="harness/test/autoexec-test"
 
   echo "Running PC Interrupt Controller tests ..." >> "${TEST_LOG}"
 
@@ -185,7 +186,7 @@ test_pic() {
 
   sed -e "s:CALL TEST:CALL TEST PIC_GATE:g;" -e $'/\\[dosbox\\]/a\\\nenable slave pic = false\\\nenable pc nmi mask = true\\\n' "${template}" > "${conf}"
   echo "Dispatching tests to DOSBox-X ..." >> "${TEST_LOG}"
-  "${DOSBOX_BIN}" -conf "${conf}" > /dev/null 2>&1
+  "${DOSBOX_BIN}" -defaultdir "$(pwd)" -conf "${conf}" > /dev/null 2>&1
   # FIXME check return code for imminent fail
   rm -f "$conf"
 
@@ -208,7 +209,7 @@ test_pic() {
 test_pnp_bios() {
   local conf
   conf=$(mktemp "autoexec-test-pnp-bios.XXXXXX")
-  local template="autoexec-test"
+  local template="harness/test/autoexec-test"
 
   echo "Running PnP BIOS tests ..." >> "${TEST_LOG}"
 
@@ -217,7 +218,7 @@ test_pnp_bios() {
 
   sed -e "s:CALL TEST:CALL TEST PNP_BIOS_GATE:g;" -e "s:isapnpbios = false:isapnpbios = true:g" "${template}" > "${conf}"
   echo "Dispatching tests to DOSBox-X ..." >> "${TEST_LOG}"
-  "${DOSBOX_BIN}" -conf "${conf}" > /dev/null 2>&1
+  "${DOSBOX_BIN}" -defaultdir "$(pwd)" -conf "${conf}" > /dev/null 2>&1
   rm -f "$conf"
 
   if grep -q '^\[t9201\] PASSED' "${TEST_LOG}" &&
@@ -289,7 +290,7 @@ run_step "${RUN_SMOKE}" test_smoke &&
 if [ -n "$UV" ]; then
     echo "Rendering test results as JUnit XML ..." >> "${TEST_LOG}"
 
-    uv run testreport.py -f ${TEST_LOG} -m ${TEST_MK} >> "${TEST_LOG}"
+    uv run "$TESTREPORT" -f ${TEST_LOG} -m ${TEST_MK} >> "${TEST_LOG}"
 else
 cat <<EOF | tee >> "${TEST_LOG}"
 NOTICE: uv is not currently installed, JUnit rendering not available.

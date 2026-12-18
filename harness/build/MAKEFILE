@@ -1,0 +1,174 @@
+# Borland MAKEFILE for 3CCFGCLI
+#
+# Build report structure:
+#
+#   LOGS\BUILD\BUILD.LOG
+#   LOGS\BUILD\ARTIFACT\BLD001.LOG
+#   LOGS\BUILD\ARTIFACT\BLD002.LOG
+#   ...
+#
+# Targets:
+#
+#   MAKE ALL
+#   MAKE 3CCFGCLI
+#   MAKE 3CHWMOCK
+#   MAKE SEED
+#   MAKE CLEAN
+
+
+TASM = TASM.EXE
+TLINK = TLINK.EXE
+PKLITE = PKLITE.EXE
+PKLITE_BIN = \DOSUTILS\PKLITE\PKLITE.EXE
+
+SRCDIR = \SRC
+OUTDIR = \OUT
+OBJDIR = $(OUTDIR)\OBJ
+BINDIR = $(OUTDIR)\BIN
+PKLDIR = $(OUTDIR)\BIN\PKLITE
+
+LOGROOT = \LOGS
+LOGDIR = $(LOGROOT)\BUILD
+ARTIFACTS = $(LOGDIR)\ARTIFACT
+BUILDLOG = $(LOGDIR)\BUILD.LOG
+
+TASMFLAGS = /jJUMPS /M5 /z /w3 /i$(SRCDIR)
+
+
+# ############################################################
+# Main targets
+# ############################################################
+
+all: prep BUILD
+   @echo BUILD: run completed  >> $(BUILDLOG)
+   @echo BUILD: run completed
+
+3ccfgcli: prep BLD0xx bld001 bld002 bld003
+   @echo BUILD: run completed  >> $(BUILDLOG)
+   @echo BUILD: run completed
+
+3chwmock: prep BLD0xx bld004 bld005
+   @echo BUILD: run completed  >> $(BUILDLOG)
+   @echo BUILD: run completed
+
+seed: prep BLD0xx bld006 bld007
+   @echo BUILD: run completed  >> $(BUILDLOG)
+   @echo BUILD: run completed
+
+
+# ############################################################
+# Build report group
+# ############################################################
+
+BUILD: BLD0xx bld001 bld002 bld003 bld004 bld005 bld006 bld007
+
+
+BLD0xx:
+	@ECHO BUILD: Build 3CCFGCLI binaries >> $(BUILDLOG)
+
+
+# ############################################################
+# Preparation
+# ############################################################
+
+prep:
+	@IF NOT EXIST $(LOGROOT)\NUL MD $(LOGROOT)
+	@IF NOT EXIST $(LOGDIR)\NUL MD $(LOGDIR)
+	@IF NOT EXIST $(ARTIFACTS)\NUL MD $(ARTIFACTS)
+	@IF NOT EXIST $(OUTDIR)\NUL MD $(OUTDIR)
+	@IF NOT EXIST $(BINDIR)\NUL MD $(BINDIR)
+	@IF NOT EXIST $(PKLDIR)\NUL MD $(PKLDIR)
+	@IF NOT EXIST $(OBJDIR)\NUL MD $(OBJDIR)
+	@DEL $(ARTIFACTS)\*.LOG
+
+
+# ############################################################
+# 3CCFGCLI hardware build
+# ############################################################
+
+bld001:
+	@ECHO [bld001] Assemble 3CCFGCLI hardware binary >> $(BUILDLOG)
+	@ECHO [bld001] Assemble 3CCFGCLI hardware binary
+	@$(TASM) $(TASMFLAGS) /dREALHW $(SRCDIR)\3CCFGCLI.ASM,$(OBJDIR)\3CCFGCLI.OBJ > $(ARTIFACTS)\BLD001.LOG
+	@IF EXIST $(OBJDIR)\3CCFGCLI.OBJ ECHO [bld001] PASSED >> $(BUILDLOG)
+	@IF EXIST $(OBJDIR)\3CCFGCLI.OBJ ECHO [bld001] PASSED
+
+
+
+bld002:
+	@ECHO [bld002] Link 3CCFGCLI hardware binary >> $(BUILDLOG)
+	@ECHO [bld002] Link 3CCFGCLI hardware binary
+	@$(TLINK) $(OBJDIR)\3CCFGCLI.OBJ,$(BINDIR)\3CCFGCLI.EXE > $(ARTIFACTS)\BLD002.LOG
+	@IF EXIST $(BINDIR)\3CCFGCLI.EXE ECHO [bld002] PASSED >> $(BUILDLOG)
+	@IF EXIST $(BINDIR)\3CCFGCLI.EXE ECHO [bld002] PASSED
+
+
+bld003:
+	@ECHO [bld003] Optional: Compress 3CCFGCLI hardware binary with PKLITE >> $(BUILDLOG)
+	@ECHO [bld003] Optional: Compress 3CCFGCLI hardware binary with PKLITE
+	@IF NOT EXIST $(PKLITE_BIN) ECHO PKLITE is not available. > $(ARTIFACTS)\BLD003.LOG
+	@IF EXIST $(PKLITE_BIN) ECHO PKLITE is available. > $(ARTIFACTS)\BLD003.LOG
+	@-$(PKLITE) -o $(BINDIR)\3CCFGCLI.EXE $(PKLDIR)\3CCFGCLI.EXE > $(ARTIFACTS)\BLD003.LOG
+	@IF EXIST $(PKLDIR)\3CCFGCLI.EXE ECHO [bld003] PASSED >> $(BUILDLOG)
+	@IF EXIST $(PKLDIR)\3CCFGCLI.EXE ECHO [bld003] PASSED
+	@IF NOT EXIST $(PKLITE_BIN) ECHO [bld003] NOT APPLICABLE >> $(BUILDLOG)
+
+
+# ############################################################
+# 3CHWMOCK build
+# ############################################################
+
+bld004:
+	@ECHO [bld004] Assemble 3CHWMOCK binary >> $(BUILDLOG)
+	@ECHO [bld004] Assemble 3CHWMOCK binary
+	@$(TASM) $(TASMFLAGS) /dMOCKHW $(SRCDIR)\3CCFGCLI.ASM,$(OBJDIR)\3CHWMOCK.OBJ > $(ARTIFACTS)\BLD004.LOG
+	@IF EXIST $(OBJDIR)\3CHWMOCK.OBJ ECHO [bld004] PASSED >> $(BUILDLOG)
+	@IF EXIST $(OBJDIR)\3CHWMOCK.OBJ ECHO [bld004] PASSED
+
+
+bld005:
+	@ECHO [bld005] Link 3CHWMOCK binary >> $(BUILDLOG)
+	@ECHO [bld005] Link 3CHWMOCK binary
+	@$(TLINK) $(OBJDIR)\3CHWMOCK.OBJ,$(BINDIR)\3CHWMOCK.EXE > $(ARTIFACTS)\BLD005.LOG
+	@IF EXIST $(BINDIR)\3CHWMOCK.EXE ECHO [bld005] PASSED >> $(BUILDLOG)
+	@IF EXIST $(BINDIR)\3CHWMOCK.EXE ECHO [bld005] PASSED
+
+
+# ############################################################
+# 3CSEED build
+# ############################################################
+
+bld006:
+	@ECHO [bld006] Assemble 3CSEED binary >> $(BUILDLOG)
+	@ECHO [bld006] Assemble 3CSEED binary
+	@$(TASM) $(TASMFLAGS) $(SRCDIR)\3CSEED.ASM,$(OBJDIR)\3CSEED.OBJ > $(ARTIFACTS)\BLD006.LOG
+	@IF EXIST $(OBJDIR)\3CSEED.OBJ ECHO [bld006] PASSED >> $(BUILDLOG)
+	@IF EXIST $(OBJDIR)\3CSEED.OBJ ECHO [bld006] PASSED
+
+
+bld007:
+	@ECHO [bld007] Link 3CSEED binary >> $(BUILDLOG)
+	@ECHO [bld007] Link 3CSEED binary
+	@$(TLINK) $(OBJDIR)\3CSEED.OBJ,$(BINDIR)\3CSEED.EXE > $(ARTIFACTS)\BLD007.LOG
+	@IF EXIST $(BINDIR)\3CSEED.EXE ECHO [bld007] PASSED >> $(BUILDLOG)
+	@IF EXIST $(BINDIR)\3CSEED.EXE ECHO [bld007] PASSED
+
+
+# ############################################################
+# Cleanup
+# ############################################################
+
+clean:
+	@IF EXIST $(OBJDIR)\3CCFGCLI.OBJ DEL $(OBJDIR)\3CCFGCLI.OBJ
+	@IF EXIST $(OBJDIR)\3CHWMOCK.OBJ DEL $(OBJDIR)\3CHWMOCK.OBJ
+	@IF EXIST $(OBJDIR)\3CSEED.OBJ DEL $(OBJDIR)\3CSEED.OBJ
+
+	@IF EXIST $(BINDIR)\3CCFGCLI.EXE DEL $(BINDIR)\3CCFGCLI.EXE
+	@IF EXIST $(BINDIR)\3CHWMOCK.EXE DEL $(BINDIR)\3CHWMOCK.EXE
+	@IF EXIST $(BINDIR)\3CSEED.EXE DEL $(BINDIR)\3CSEED.EXE
+
+	@IF EXIST $(BINDIR)\3CCFGCLI.MAP DEL $(BINDIR)\3CCFGCLI.MAP
+	@IF EXIST $(BINDIR)\3CHWMOCK.MAP DEL $(BINDIR)\3CHWMOCK.MAP
+	@IF EXIST $(BINDIR)\3CSEED.MAP DEL $(BINDIR)\3CSEED.MAP
+
+	@IF EXIST $(PKLDIR)\3CCFGCLI.EXE DEL $(PKLDIR)\3CCFGCLI.EXE
