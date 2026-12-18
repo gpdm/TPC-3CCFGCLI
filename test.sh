@@ -1,6 +1,6 @@
 #!/bin/bash
-# test.sh - Run test suite for 3CCFGCLI
 #
+# test.sh - Run test suite for 3CCFGCLI
 # ---------------------------------------------------------------------------
 # Copyright (C) 2026 Gianpaolo Del Matto (The Phintage Collector)
 #

@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 #
 # hwctest.sh - HWC test data import and JUnit report utility
-#
 # ---------------------------------------------------------------------------
 # Copyright (C) 2026 Gianpaolo Del Matto (The Phintage Collector)
 #

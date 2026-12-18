@@ -1,6 +1,6 @@
 #!/bin/bash
-# build.sh - run build process for 3CCFGCLI
 #
+# build.sh - run build process for 3CCFGCLI
 # ---------------------------------------------------------------------------
 # Copyright (C) 2026 Gianpaolo Del Matto (The Phintage Collector)
 #

@@ -1,6 +1,6 @@
 #!/bin/bash
-# interactive.sh - Launch interactive DOSBox-X session
 #
+# interactive.sh - Launch interactive DOSBox-X session
 # ---------------------------------------------------------------------------
 # Copyright (C) 2026 Gianpaolo Del Matto (The Phintage Collector)
 #
