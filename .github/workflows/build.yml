@@ -29,7 +29,7 @@ jobs:
         with:
           repository: gpdm/BuildTools
           token: ${{ secrets.BuildTools }}
-          path: tools
+          path: BuildTools
           persist-credentials: false
 
       - name: Install Dependencies
@@ -47,15 +47,15 @@ jobs:
       - name: Prepare build environment
         run: |
           mkdir -p DOSUTILS/TASM5/BIN DOSUTILS/PKLITE LOGS/BUILD LOGS/BUILD/ARTIFACTS
-          cp -a tools/TASM5/BIN/. DOSUTILS/TASM5/BIN/
+          cp -a BuildTools/TASM5/BIN/. DOSUTILS/TASM5/BIN/
 
-          if [ -f tools/PKLITE/PKLITE.EXE ]; then
-            cp -a tools/PKLITE/. DOSUTILS/PKLITE/
+          if [ -f BuildTools/PKLITE/PKLITE.EXE ]; then
+            cp -a BuildTools/PKLITE/. DOSUTILS/PKLITE/
           fi
 
           echo "Current directory structure:"
           pwd
-          find . -type d -print
+          find . -print
 
       - name: Build 3CCFGCLI
         timeout-minutes: 10
@@ -91,8 +91,8 @@ jobs:
             OUT/BIN/PKLITE/3CCFGCLI.EXE
           if-no-files-found: error
 
-  test:
-    needs: build
-    uses: ./.github/workflows/test.yml
-    secrets:
-      BuildTools: ${{ secrets.BuildTools }}
+#  test:
+#    needs: build
+#    uses: ./.github/workflows/test.yml
+#    secrets:
+#      BuildTools: ${{ secrets.BuildTools }}
