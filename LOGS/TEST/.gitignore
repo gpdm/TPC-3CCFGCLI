@@ -1,3 +1,4 @@
 # Ignore all generated logs and artifacts
 *
 !.gitignore
+!ARTIFACT
