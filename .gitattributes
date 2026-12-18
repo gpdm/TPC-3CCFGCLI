@@ -1,11 +1,12 @@
-# Files consumed directly by DOS tooling inside DOSBox-X must be checked out
-# with DOS (CRLF) line endings, regardless of host platform.
-*.BAT   text eol=crlf
-*.MK    text eol=crlf
-MAKEFILE text eol=crlf
+# DOS source files, build files and distribution documentation
+SRC/*.ASM text eol=crlf
+SRC/*.INC text eol=crlf
+SRC/*.TXT text eol=crlf
+*.BAT     text eol=crlf
+*.MK      text eol=crlf
+MAKEFILE  text eol=crlf
 
-# Everything else keeps LF in the working tree.
-*.ASM   text eol=lf
-*.INC   text eol=lf
-*.sh    text eol=lf
-*.md    text eol=lf
+dd# Unix shell scripts and Markdown documentation
+*.py      text eol=lf
+*.sh      text eol=lf
+*.md      text eol=lf

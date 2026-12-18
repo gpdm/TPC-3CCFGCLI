@@ -10,7 +10,6 @@ on:
       - 'harness/test/**'
       - 'harness/testreport.py'
       - 'harness/pyproject.toml'
-      - 'DOSUTILS/**'
       - 'build.sh'
       - 'test.sh'
       - '.gitattributes'
@@ -67,7 +66,6 @@ jobs:
 
 
       - name: Build 3CCFGCLI
-        timeout-minutes: 10
         run: |
           export DOSBOX_BIN="$(command -v dosbox-x)"
           xvfb-run -a bash ./build.sh
@@ -80,6 +78,9 @@ jobs:
           if [ -f DOSUTILS/PKLITE/PKLITE.EXE ]; then
             test -s OUT/BIN/PKLITE/3CCFGCLI.EXE
           fi
+          cp SRC/README.TXT OUT/BIN/README.TXT
+          # LICENSE not currently included yet
+          # cp LICENSE OUT/BIN/LICENSE.TXT
 
       - name: Render build report
         uses: dorny/test-reporter@v3
@@ -108,7 +109,10 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: 3CCFGCLI-BIN
+          # LICENSE not currently included yet
+          # OUT/BIN/LICENSE.TXT
           path: |
+            OUT/BIN/README.TXT
             OUT/BIN/3CCFGCLI.EXE
             OUT/BIN/3CHWMOCK.EXE
             OUT/BIN/3CSEED.EXE
