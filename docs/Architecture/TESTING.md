@@ -308,7 +308,7 @@ Some cases must verify that text is absent.
 Those cases use the assertion helper under:
 
 ```text
-ASSERTRS
+D: (which maps to ./harness/test/asserters)
 ```
 
 with calls to:
@@ -786,7 +786,7 @@ choosing suitable test resources.
 `TEST.MK` contains a `real` target that substitutes:
 
 ```text
-BINAPP = BIN\3CCFGCLI.EXE
+BINAPP = OUT\BIN\3CCFGCLI.EXE
 ```
 
 for the mock executable.

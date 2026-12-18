@@ -351,7 +351,7 @@ generations (`3C509B-TP`, `3C509B-COAX`, `3C509B-COMBO`, `3C509B-TPO`,
 `3C509B-TPC`, and their `3C509-*` revision-1 counterparts), and optional
 `/IOBASE:`, `/INT:`, `/MODEMPRESERVE`, `/M1200US`, `/ROM8K`, `/ROM16K`, and
 `/ROM32K` attributes further shape the created record. The exact verb and
-option reference lives in [README.md](../README.md).
+option reference lives in [README.md](../../README.md).
 
 Per `INV-MOCK-09` and `INV-MOCK-10`, `3CSEED` only creates initial fixtures
 and must remain deterministic; it must not replace runtime hardware behavior
