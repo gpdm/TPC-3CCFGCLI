@@ -369,11 +369,11 @@ mock state file format is v4.
 
 | File                         | Explanation                                                                                   |
 | ---------------------------- | --------------------------------------------------------------------------------------------- |
-| [3CCFGCLI.ASM](3CCFGCLI.ASM) | Reduced scope CLI reimplementation.                                                           |
-| [3CHWIF.ASM](3CHWIF.ASM)     | Real hardware interface.                                                                      |
-| [3CMOCKIF.ASM](3CMOCKIF.ASM) | Persistent mock backend for development and tests.                                            |
-| [3CSHIF.ASM](3CSHIF.ASM)       | Backend-independent NIC algorithms.                                                       |
-| [3CSEED.ASM](3CSEED.ASM)     | Mock state seeder used to create deterministic test fixtures.                                 |
+| [SRC/3CCFGCLI.ASM](SRC/3CCFGCLI.ASM) | Reduced scope CLI reimplementation.                                                           |
+| [SRC/3CHWIF.ASM](SRC/3CHWIF.ASM)     | Real hardware interface.                                                                      |
+| [SRC/3CMOCKIF.ASM](SRC/3CMOCKIF.ASM) | Persistent mock backend for development and tests.                                            |
+| [SRC/3CSHIF.ASM](SRC/3CSHIF.ASM)       | Backend-independent NIC algorithms.                                                       |
+| [SRC/3CSEED.ASM](SRC/3CSEED.ASM)     | Mock state seeder used to create deterministic test fixtures.                                 |
 | [TEST.MK](TEST.MK)           | Smoke test suite orchestration.                                                               |
 | [TESTHWL.BAT](TESTHWL.BAT)   | Test run on an emulated IBM PC compatible constrained system with 64, 128, and 256 KB of RAM. |
 | [HWCTEST.BAT](HWCTEST.BAT), [HWCREAD.MK](HWCREAD.MK), [HWCWRITE.MK](HWCWRITE.MK), [HWCLIB.MK](HWCLIB.MK) | Real hardware Compliance suite; see [HWCTEST.md](HWCTEST.md). |
@@ -647,7 +647,7 @@ the control of the maintainer. AI generated suggestions are treated as
 engineering and review aids, not as substitutes for verification.
 
 More details about the development and validation process are available in
-[DEVELOPMENT.md](DEVELOPMENT.md).
+[docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
 ## References
 
@@ -655,4 +655,4 @@ More details about the development and validation process are available in
 * Wikipedia, [3Com EtherLink III](https://en.wikipedia.org/wiki/3Com_3c509)
 * [3Com EtherLink III User's Guide](https://archive.org/details/09-1310-000)
 * [3Com EtherLink III technical reference](https://www.janwagemakers.be/PIC18F452_3COM_3C509B_Ethernet/3c5x9b.pdf)
-* [Original 3Com 3C509 configuration utilities](3C5X9CFG)
+* [Original 3Com 3C509 configuration utilities](docs/3C5X9CFG)
