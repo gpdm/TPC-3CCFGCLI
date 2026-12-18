@@ -95,7 +95,7 @@ RUN_PNPBIOS=${RUN_PNPBIOS:-1}
 #
 test_smoke() {
   echo Dispatching smoke regression tests to DOSBox-X ...
-  "${DOSBOX_BIN}" -conf "$( pwd )/harness/test/autoexec-test" > /dev/null 2>&1
+  "${DOSBOX_BIN}" -defaultdir "$(pwd)" -conf "$( pwd )/harness/test/autoexec-test" > /dev/null 2>&1
 
   grep -e "Smoke test: run completed" ${TEST_LOG} > /dev/null 2>&1 && return 0 || return 1
 }
@@ -149,7 +149,7 @@ test_hwlimits() {
     echo "Dispatching resource test with ${memkb} KB memory limit to DOSBox-X ..." >> "${TEST_LOG}"
     echo "[HWL${memkb}] 8086/8088 with ${memkb} KB memory limit" >> "${TEST_LOG}"
     sed "s:__MEMKB__:${memkb}:g" "${template}" > "${conf}"
-    "${DOSBOX_BIN}" -conf "${conf}" > /dev/null 2>&1
+    "${DOSBOX_BIN}" -defaultdir "$(pwd)" -conf "${conf}" > /dev/null 2>&1
     rm -f "$conf"
 
     grep -q "HWLIMIT PASS memsizekb=${memkb}" "$log" > /dev/null 2>&1
@@ -185,7 +185,7 @@ test_pic() {
 
   sed -e "s:CALL TEST:CALL TEST PIC_GATE:g;" -e $'/\\[dosbox\\]/a\\\nenable slave pic = false\\\nenable pc nmi mask = true\\\n' "${template}" > "${conf}"
   echo "Dispatching tests to DOSBox-X ..." >> "${TEST_LOG}"
-  "${DOSBOX_BIN}" -conf "${conf}" > /dev/null 2>&1
+  "${DOSBOX_BIN}" -defaultdir "$(pwd)" -conf "${conf}" > /dev/null 2>&1
   # FIXME check return code for imminent fail
   rm -f "$conf"
 
@@ -217,7 +217,7 @@ test_pnp_bios() {
 
   sed -e "s:CALL TEST:CALL TEST PNP_BIOS_GATE:g;" -e "s:isapnpbios = false:isapnpbios = true:g" "${template}" > "${conf}"
   echo "Dispatching tests to DOSBox-X ..." >> "${TEST_LOG}"
-  "${DOSBOX_BIN}" -conf "${conf}" > /dev/null 2>&1
+  "${DOSBOX_BIN}" -defaultdir "$(pwd)" -conf "${conf}" > /dev/null 2>&1
   rm -f "$conf"
 
   if grep -q '^\[t9201\] PASSED' "${TEST_LOG}" &&
