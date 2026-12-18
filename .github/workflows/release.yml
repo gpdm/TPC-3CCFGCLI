@@ -44,6 +44,11 @@ jobs:
             mkdir -p package/PKLITE
             cp binaries/PKLITE/3CCFGCLI.EXE package/PKLITE/
           fi
+          
+          if [ -f binaries/UPX/3CCFGCLI.EXE ]; then
+            mkdir -p package/UPX
+            cp binaries/UPX/3CCFGCLI.EXE package/UPX/
+          fi 
 
           cd package
           zip -r "../3CCFGCLI-${GITHUB_REF_NAME}.zip" .
