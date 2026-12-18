@@ -1,6 +1,4 @@
-3CCFGCLI
-3Com EtherLink III CLI Configuration Utility
-by The Phintage Collector (Gianpaolo Del Matto)
+3CCFGCLI - CLI Configuration Utility for 3COM Etherlink III cards
 
 3CCFGCLI is a compact command line configuration utility for
 3Com EtherLink III 3C509 and 3C509B ISA Ethernet adapters.
@@ -128,3 +126,14 @@ This software is experimental. Use entirely at your own risk.
 
 Project homepage:
 https://github.com/gpdm/TPC-3CCFGCLI
+
+LICENSE
+
+3CCFGCLI is free software distributed under the terms of the GNU General Public License,
+version 3 or any later version (GPL-3.0-or-later).
+
+Copyright (C) 2026 Gianpaolo Del Matto (The Phintage Collector).
+
+See LICENSE.TXT for the full license text.
+
+Third party software and documentation are subject to their respective licenses.

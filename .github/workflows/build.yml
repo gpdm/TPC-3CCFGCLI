@@ -78,8 +78,7 @@ jobs:
             test -s OUT/BIN/PKLITE/3CCFGCLI.EXE
           fi
           cp SRC/README.TXT OUT/BIN/README.TXT
-          # LICENSE not currently included yet
-          # cp LICENSE OUT/BIN/LICENSE.TXT
+          sed 's/$/\r/' LICENSE > OUT/BIN/LICENSE.TXT
 
       - name: Compress 3CCFGCLI with UPX
         run: |
@@ -113,9 +112,8 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: 3CCFGCLI-BIN
-          # LICENSE not currently included yet
-          # OUT/BIN/LICENSE.TXT
           path: |
+            OUT/BIN/LICENSE.TXT
             OUT/BIN/README.TXT
             OUT/BIN/3CCFGCLI.EXE
             OUT/BIN/3CHWMOCK.EXE

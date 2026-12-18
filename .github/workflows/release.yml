@@ -36,9 +36,7 @@ jobs:
 
           cp binaries/3CCFGCLI.EXE package/
           cp binaries/README.TXT package/
-
-          # LICENSE not currently included yet
-          # cp binaries/LICENSE.TXT package/
+          cp binaries/LICENSE.TXT package/
 
           if [ -f binaries/PKLITE/3CCFGCLI.EXE ]; then
             mkdir -p package/PKLITE
