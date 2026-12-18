@@ -671,6 +671,17 @@ engineering and review aids, not as substitutes for verification.
 More details about the development and validation process are available in
 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
+## License
+
+3CCFGCLI is free software distributed under the terms of the GNU General Public License,
+version 3 or any later version (GPL-3.0-or-later).
+
+Copyright (C) 2026 Gianpaolo Del Matto (The Phintage Collector).
+
+See [LICENSE](LICENSE) for the full license text.
+
+Third party software and documentation are subject to their respective licenses.
+
 ## References
 
 * [3C509B nestor, project context and upstream ideas](https://github.com/hackerb9/3C509B-nestor)
