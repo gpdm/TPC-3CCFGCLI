@@ -41,7 +41,7 @@ Examples:
 Modes:
 
   image
-      Creates four FAT12 floppy images in ./BIN:
+      Creates four FAT12 floppy images in ./OUT/:
 
         HWCTEST_1440K.IMG
         HWCTEST_720K.IMG

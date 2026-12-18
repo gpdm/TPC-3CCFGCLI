@@ -115,8 +115,8 @@ The real hardware suite is deliberately not invoked by the normal automated test
 `TEST.MK` defaults to:
 
 ```text
-BINAPP = BIN\3CHWMOCK.EXE
-SEEDAPP = BIN\3CSEED.EXE
+BINAPP = 3CHWMOCK.EXE
+SEEDAPP = 3CSEED.EXE
 ```
 
 Therefore the normal `smoke` target exercises the application against MOCKHW.

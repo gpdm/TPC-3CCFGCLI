@@ -54,14 +54,14 @@ The normal build produces both hardware implementations:
 The corresponding executables are:
 
 ```text
-BIN/3CCFGCLI.EXE
-BIN/3CHWMOCK.EXE
+OUT/BIN/3CCFGCLI.EXE
+OUT/BIN/3CHWMOCK.EXE
 ```
 
 The test seeder is:
 
 ```text
-BIN/3CSEED.EXE
+OUT/BIN/3CSEED.EXE
 ```
 
 File and directory names must remain compatible with the repository DOS 8.3 naming convention.
