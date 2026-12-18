@@ -127,9 +127,7 @@ Overall result            : $( (( BUILD_FAIL + BUILDS_FAILED + WARNINGS + ERRORS
 File Sizes
 ==========
 $(ls -l OUT/BIN/3CCFGCLI.EXE OUT/BIN/3CHWMOCK.EXE OUT/BIN/3CSEED.EXE | awk '{ printf "%-30s %10s Bytes\n", $9, $5 }')
-if [ -f OUT/BIN/PKLITE/3CCFGCLI.EXE ]; then
-  $(ls -l OUT/BIN/PKLITE/3CCFGCLI.EXE | awk '{ printf "%-30s %10s Bytes\n", $9, $5 }')
-fi
+$([ -f OUT/BIN/PKLITE/3CCFGCLI.EXE ] && ls -l OUT/BIN/PKLITE/3CCFGCLI.EXE | awk '{ printf "%-30s %10s Bytes\n", $9, $5 }')
 EOF
 
 exit $(( BUILD_FAIL + BUILDS_FAILED + WARNINGS + ERRORS > 0 ))
