@@ -580,7 +580,7 @@ run_hwc_set_checks()
                 echo "Verifying $setfile_1 through TEST.MK ..."
             fi
 
-            if ! "$DOSBOX_BIN" -conf "$conf" > /dev/null 2>&1
+            if ! "$DOSBOX_BIN" -defaultdir "$(pwd)" -conf "$conf" > /dev/null 2>&1
             then
                 warn "SET verification failed for $logfile"
             fi

@@ -46,16 +46,12 @@ jobs:
 
       - name: Prepare build environment
         run: |
-          mkdir -p DOSUTILS/TASM5/BIN DOSUTILS/PKLITE LOGS/BUILD LOGS/BUILD/ARTIFACTS
-          cp -a BuildTools/TASM5/BIN/. DOSUTILS/TASM5/BIN/
+          cp -a BuildTools/TASM5/BIN DOSUTILS/TASM5/
 
           if [ -f BuildTools/PKLITE/PKLITE.EXE ]; then
             cp -a BuildTools/PKLITE/. DOSUTILS/PKLITE/
           fi
 
-          echo "Current directory structure:"
-          pwd
-          find . -print
 
       - name: Build 3CCFGCLI
         timeout-minutes: 10
