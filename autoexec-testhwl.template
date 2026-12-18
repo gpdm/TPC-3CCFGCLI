@@ -19,7 +19,7 @@ memsizekb = __MEMKB__
 [autoexec]
 @ECHO OFF
 CLS
-SET PATH=%PATH%;C:\TASM\BIN;C:\PKLITE;C:\BIN
+SET PATH=%PATH%;C:\TASM\BIN;C:\PKLITE;C:\OUT\BIN
 MOUNT C: . >NUL
 C:
 REM TESTHWL doesn't log itself, therefore forcing it through

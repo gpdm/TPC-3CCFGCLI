@@ -460,12 +460,12 @@ then exits DOSBox-X.
 
 5. [MAKEFILE](MAKEFILE) builds:
 
-   * `BIN\3CCFGCLI.EXE`, using `/dREALHW`
-   * `BIN\3CHWMOCK.EXE`, using `/dMOCKHW`
-   * `BIN\3CSEED.EXE`
+   * `OUT\BIN\3CCFGCLI.EXE`, using `/dREALHW`
+   * `OUT\BIN\3CHWMOCK.EXE`, using `/dMOCKHW`
+   * `OUT\BIN\3CSEED.EXE`
 
 
-6. If PKLITE is available, `BIN\3CCFGCLI.EXE` will automatically be compressed to `BIN\PKLITE\3CCFGCLI.EXE`
+6. If PKLITE is available, `OUT\BIN\3CCFGCLI.EXE` will automatically be compressed to `OUT\BIN\PKLITE\3CCFGCLI.EXE`
 
 7. `build.sh` prints `BUILD.LOG` and a build summary after DOSBox-X exits.
 
@@ -596,7 +596,7 @@ the fixture is not a complete or representative 3C509B EEPROM image. Revision
 
    Progress and result information is also appended to `TEST.LOG`.
 
-The smoke suite exercises `BIN\3CHWMOCK.EXE` by default because there is
+The smoke suite exercises `OUT\BIN\3CHWMOCK.EXE` by default because there is
 currently no suitable emulation of a 3Com EtherLink III in DOSBox-X, 86Box,
 or PCem.
 

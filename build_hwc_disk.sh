@@ -115,7 +115,7 @@ fi
 # Locate 3CCFGCLI.EXE
 ###############################################################################
 
-if [ ! -f "./BIN/3CCFGCLI.EXE" ]; then
+if [ ! -f "./OUT/BIN/3CCFGCLI.EXE" ]; then
     die "3CCFGCLI.EXE was not found. Run ./build.sh first."
 fi
 
@@ -147,7 +147,7 @@ copy_payload()
 	"3C5X9CFG/3.2/3C5X9CFG.EXE" \
         "TASM2/MAKE.EXE" \
         "STUFFIT/STUFFIT.COM" \
-        "BIN/PKLITE/3CCFGCLI.EXE" \
+        "OUT/BIN/PKLITE/3CCFGCLI.EXE" \
         "UTILS/CHKMEM.COM" \
         "HWCREAD.MK" \
         "HWCTEST.BAT" \
@@ -305,31 +305,31 @@ create_image()
 
 if [[ "$TARGET" == "image" ]]
 then
-    mkdir -p "./BIN"
+    mkdir -p "./OUT"
 
     create_image \
-        "./BIN/HWCTEST_1440K.IMG" \
+        "./OUT/HWCTEST_1440K.IMG" \
         2880 \
         1440
-    gzip -k -f ./BIN/HWCTEST_1440K.IMG
+    gzip -k -f ./OUT/HWCTEST_1440K.IMG
 
     create_image \
-        "./BIN/HWCTEST_720K.IMG" \
+        "./OUT/HWCTEST_720K.IMG" \
         1440 \
         720
-    gzip -k -f ./BIN/HWCTEST_720K.IMG
+    gzip -k -f ./OUT/HWCTEST_720K.IMG
 
     create_image \
-        "./BIN/HWCTEST_1200K.IMG" \
+        "./OUT/HWCTEST_1200K.IMG" \
         2400 \
         1200
-    gzip -k -f ./BIN/HWCTEST_1200K.IMG
+    gzip -k -f ./OUT/HWCTEST_1200K.IMG
 
     create_image \
-        "./BIN/HWCTEST_360K.IMG" \
+        "./OUT/HWCTEST_360K.IMG" \
         720 \
         360
-    gzip -k -f ./BIN/HWCTEST_360K.IMG
+    gzip -k -f ./OUT/HWCTEST_360K.IMG
 
     echo
     echo "All HWC test images created successfully."
