@@ -56,7 +56,7 @@ acquire_lock
 LOGDIR="LOGS/BUILD"
 BUILD_LOG="${LOGDIR}/BUILD.LOG"
 ARTIFACT_DIR="${LOGDIR}/ARTIFACT"
-BUILD_MK="MAKEFILE"
+BUILD_MK="harness/build/MAKEFILE"
 UV=$(command -v uv 2>/dev/null)
 
 DOSBOX_BIN=${DOSBOX_BIN:-/Applications/DOSBox-X.app/Contents/MacOS/dosbox-x}
@@ -126,8 +126,10 @@ Overall result            : $( (( BUILD_FAIL + BUILDS_FAILED + WARNINGS + ERRORS
 
 File Sizes
 ==========
-$(ls -l OUT/BIN/3CCFGCLI.EXE OUT/BIN/3CHWMOCK.EXE OUT/BIN/3CSEED.EXE OUT/BIN/PKLITE/3CCFGCLI.EXE | awk '{ printf "%-30s %10s Bytes\n", $9, $5 }')
-
+$(ls -l OUT/BIN/3CCFGCLI.EXE OUT/BIN/3CHWMOCK.EXE OUT/BIN/3CSEED.EXE | awk '{ printf "%-30s %10s Bytes\n", $9, $5 }')
+if [ -f OUT/BIN/PKLITE/3CCFGCLI.EXE ]; then
+  $(ls -l OUT/BIN/PKLITE/3CCFGCLI.EXE | awk '{ printf "%-30s %10s Bytes\n", $9, $5 }')
+fi
 EOF
 
 exit $(( BUILD_FAIL + BUILDS_FAILED + WARNINGS + ERRORS > 0 ))
