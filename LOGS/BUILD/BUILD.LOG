@@ -15,23 +15,3 @@ BUILD: Build 3CCFGCLI binaries
 [bld007] PASSED
 BUILD: run completed
 Rendering test results as JUnit XML ...
-
-Build summary
-=============
-
-Build                     : SUCCESS
-    Defined Build Steps   : 7
-    Completed Build Steps : 7
-    Failed Build Steps    : NONE
-Warnings                  : 0
-Errors                    : 0
-
-Overall result            : PASS
-
-File Sizes
-==========
-BIN/3CCFGCLI.EXE                    26543 Bytes
-BIN/3CHWMOCK.EXE                    32279 Bytes
-BIN/3CSEED.EXE                       7156 Bytes
-BIN/PKLITE/3CCFGCLI.EXE             15866 Bytes
-
