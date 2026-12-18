@@ -18,6 +18,7 @@ memsize=16
 [autoexec]
 @ECHO OFF
 CLS
-SET PATH=%PATH%;C:\TASM\BIN;C:\PKLITE;C:\OUT\BIN
-MOUNT C: . >/NUL
+SET PATH=%PATH%;C:\TASM\BIN;C:\PKLITE;D:\;C:\OUT\BIN
+MOUNT C: . >NUL
+MOUNT D: ./harness/test/asserters > NUL
 C:
