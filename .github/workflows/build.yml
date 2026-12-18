@@ -53,6 +53,10 @@ jobs:
             cp -a tools/PKLITE/. DOSUTILS/PKLITE/
           fi
 
+          echo "Current directory structure:"
+          pwd
+          find . -type d -print
+
       - name: Build 3CCFGCLI
         timeout-minutes: 10
         run: |
