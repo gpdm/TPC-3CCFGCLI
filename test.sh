@@ -59,7 +59,7 @@ acquire_lock
 DOSBOX_BIN=${DOSBOX_BIN:-/Applications/DOSBox-X.app/Contents/MacOS/dosbox-x}
 LOGDIR=${LOGDIR:-./LOGS/TEST}
 TEST_LOG="${LOGDIR}/TEST.LOG"
-TEST_MK="TEST.MK"
+TEST_MK="harness/test/TEST.MK"
 ARTIFACT_DIR="${LOGDIR}/ARTIFACT"
 SAVE_MAX_BATCH_LINE=128
 UV=$(command -v uv 2>/dev/null)
@@ -95,7 +95,7 @@ RUN_PNPBIOS=${RUN_PNPBIOS:-1}
 #
 test_smoke() {
   echo Dispatching smoke regression tests to DOSBox-X ...
-  "${DOSBOX_BIN}" -conf "$( pwd )/autoexec-test" > /dev/null 2>&1
+  "${DOSBOX_BIN}" -conf "$( pwd )/harness/test/autoexec-test" > /dev/null 2>&1
 
   grep -e "Smoke test: run completed" ${TEST_LOG} > /dev/null 2>&1 && return 0 || return 1
 }
@@ -133,7 +133,7 @@ test_saveconfig_line_lengths() {
 # It does no additional assertions than that.
 #
 test_hwlimits() {
-  local template="autoexec-testhwl.template"
+  local template="harness/test/autoexec-testhwl.template"
 
   echo "Running Hardware Limit test ..." >> "${TEST_LOG}"
 
@@ -176,7 +176,7 @@ test_hwlimits() {
 test_pic() {
   local conf
   conf=$(mktemp "autoexec-test-pic.XXXXXX")
-  local template="autoexec-test"
+  local template="harness/test/autoexec-test"
 
   echo "Running PC Interrupt Controller tests ..." >> "${TEST_LOG}"
 
@@ -208,7 +208,7 @@ test_pic() {
 test_pnp_bios() {
   local conf
   conf=$(mktemp "autoexec-test-pnp-bios.XXXXXX")
-  local template="autoexec-test"
+  local template="harness/test/autoexec-test"
 
   echo "Running PnP BIOS tests ..." >> "${TEST_LOG}"
 
