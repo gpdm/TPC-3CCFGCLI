@@ -1,0 +1,15 @@
+TASM  = tasm
+TLINK = tlink
+
+all: chkmem.com
+
+chkmem.com: chkmem.obj
+	$(TLINK) /t /x chkmem.obj, chkmem.com
+	if exist chkmem.obj del chkmem.obj
+
+chkmem.obj: chkmem.asm
+	$(TASM) chkmem.asm
+
+clean:
+	if exist chkmem.obj del chkmem.obj
+	if exist chkmem.com del chkmem.com
