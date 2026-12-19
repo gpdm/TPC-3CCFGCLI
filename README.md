@@ -474,18 +474,6 @@ After `BUILD.BAT` finishes, the DOSBox-X configuration exits DOSBox-X.
    are written to `LOGS/BUILD/`, with individual build artifacts in
    `LOGS/BUILD/ARTIFACT/`.
 
-### GitHub Actions
-
-Relevant source and build/test harness changes trigger the build workflow,
-which runs the regression suite after a successful build. Logs and JUnit
-reports are uploaded as workflow artifacts rather than committed to Git.
-Hardware Compliance Test reports in `LOGS/HWC/` remain separate.
-
-Pushing a version tag matching `v*` calls the same build and test chain.
-If both succeed, the release workflow creates a draft GitHub release
-with a ZIP containing `3CCFGCLI.EXE`, [README.TXT](SRC/README.TXT), and
-the optional compressed executable in `PKLITE/`.
-
 ### Interactive DOSBox-X session
 
 For manual or incremental build and test work, run:

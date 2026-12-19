@@ -189,7 +189,7 @@ warn_if_no_local_hwc_data()
     echo "No HWC test data found below ${HWC_ROOT}."
     echo "The HWC tests must be executed on a system with real hardware."
     echo
-    echo "Use ./build_hwc_disk.sh image to create the required HWC test floppy images"
+    echo "Use ./build_hwc_disk.sh to create the required HWC test floppy images"
     echo "and run the HWC tests there."
     echo
     echo "Then import the HWC results using this script (hwctest.sh)."
