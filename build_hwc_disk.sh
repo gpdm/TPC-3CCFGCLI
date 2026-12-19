@@ -31,7 +31,7 @@ done
 for file in \
     DOSUTILS/TASM2/MAKE.EXE \
     DOSUTILS/STUFFIT/STUFFIT.COM \
-    DOSUTILS/UTILS/CHKMEM.COM \
+    DOSUTILS/CHKMEM/CHKMEM.COM \
     OUT/BIN/3CCFGCLI.EXE
 do
     [ -f "$file" ] || die "Missing file: $file\nCheck README.md for further details"
@@ -59,7 +59,7 @@ create_image()
         OUT/3C5X9CFG.EXE \
         DOSUTILS/TASM2/MAKE.EXE \
         DOSUTILS/STUFFIT/STUFFIT.COM \
-        DOSUTILS/UTILS/CHKMEM.COM \
+        DOSUTILS/CHKMEM/CHKMEM.COM \
         OUT/BIN/3CCFGCLI.EXE \
         harness/hwc/HWCREAD.MK \
         harness/hwc/HWCTEST.BAT \
